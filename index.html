@@ -675,6 +675,7 @@
             <div class="menu-item" onclick="trocarAba('energia', this)">⚡ Energia (Quadros)</div>
             <div class="menu-item" onclick="trocarAba('agua', this)">💧 Água (Hidrômetros)</div>
             <div class="menu-item" onclick="trocarAba('utilidades', this)">⚙️ Utilidades</div>
+            <div class="menu-item" onclick="trocarAba('norea', this)">🪝 Nórea</div>
             <div class="menu-item" onclick="trocarAba('registros', this)">📑 Registros</div>
         </div>
     </div>
@@ -1077,6 +1078,54 @@
             </div>
         </div>
 
+        <!-- NÓREA (I 107.6) -->
+        <div id="view-norea" class="view-section">
+            <h2 class="section-title">Indicadores da Nórea no Dia (Exclui Domingos e 01:00–03:30)</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Status Atual (I 107.6)</h3>
+                    <div class="value" id="norea-status-atual">--</div>
+                </div>
+                <div class="card">
+                    <h3>Tempo Parado no Dia</h3>
+                    <div class="value text-red" id="norea-tempo-parado">--</div>
+                </div>
+                <div class="card">
+                    <h3>Última Parada</h3>
+                    <div class="value text-orange" id="norea-ultima-parada">--:--:--</div>
+                </div>
+                <div class="card">
+                    <h3>Qtd. de Paradas</h3>
+                    <div class="value text-blue" id="norea-qtd-paradas">0</div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-header">
+                    <h3>Horários de Parada e Retorno da Nórea</h3>
+                    <div class="chart-controls">
+                        <input type="text" id="filtroTextoNorea" class="select-filtro" placeholder="Filtrar por horário ou status..." oninput="filtrarTabelaNorea()">
+                    </div>
+                </div>
+                <div class="table-wrapper active" style="max-height: 450px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Horário Parada</th>
+                                <th>Horário Retorno</th>
+                                <th>Duração Parada</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-norea">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Carregando dados da Nórea...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <!-- REGISTROS -->
         <div id="view-registros" class="view-section">
             <div class="charts-container">
@@ -1151,6 +1200,7 @@
         let graficoTempObj = null, graficoEnergiaObj = null, graficoAguaObj = null, graficoAguaMomObj = null, graficoUtilidadesObj = null;
         let dadosAcumulados = {};
         let listaRegistrosDia = [];
+        let listaEventosNoreaDia = [];
 
         window.onload = () => {
             atualizarRelogio();
@@ -1195,10 +1245,12 @@
                 energia: 'Monitoramento de Energia (Quadros)',
                 agua: 'Monitoramento de Água (Hidrômetros)',
                 utilidades: 'Monitoramento de Utilidades (Pressões)',
+                norea: 'Monitoramento e Paradas da Nórea',
                 registros: 'Histórico de Registros de Acionamento'
             };
             document.getElementById('titulo-pagina').innerText = titulos[aba];
             if (aba === 'registros') buscarRegistrosDia();
+            if (aba === 'norea') buscarDadosNorea();
         }
 
         function alternarVisao(aba, tipo) {
@@ -1414,6 +1466,7 @@
                 desenharGraficos();
                 preencherTabelas(data);
                 buscarRegistrosDia();
+                buscarDadosNorea();
             } catch (e) {
                 console.error("Erro ao buscar histórico:", e);
             }
@@ -1429,6 +1482,7 @@
                     desenharGraficos();
                     preencherTabelas(data);
                     buscarRegistrosDia();
+                    buscarDadosNorea();
                 }
             } catch (e) {}
         }
@@ -1581,6 +1635,99 @@
             document.getElementById('tbody-utilidades').innerHTML = htmlUtilidades;
         }
 
+        // --- FUNÇÕES DA NÓREA ---
+        function formatarMinutosParaTexto(seg) {
+            const totalMin = Math.round((Number(seg) || 0) / 60);
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            return `${h}h ${String(m).padStart(2, '0')}min`;
+        }
+
+        async function buscarDadosNorea() {
+            const data = document.getElementById('dataBusca').value;
+            const dataFormatada = data.split('-').reverse().join('/');
+            const diaSemana = new Date(data + 'T12:00:00').getDay(); // 0 = Domingo
+
+            const elStatus = document.getElementById('norea-status-atual');
+            const elTempo = document.getElementById('norea-tempo-parado');
+            const elUltima = document.getElementById('norea-ultima-parada');
+            const elQtd = document.getElementById('norea-qtd-paradas');
+            const tbody = document.getElementById('tbody-norea');
+
+            if (diaSemana === 0) {
+                elStatus.innerText = 'SEM ABATE';
+                elStatus.className = 'value text-gray';
+                elTempo.innerText = '0h 00min';
+                elUltima.innerText = '--:--:--';
+                elQtd.innerText = '0';
+                listaEventosNoreaDia = [];
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Domingo — sem abate programado.</td></tr>`;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${FIREBASE_URL}/norea/${data}.json?auth=${FIREBASE_SECRET}`);
+                const dadosNorea = await res.json();
+
+                const resumo = dadosNorea?.resumo || {};
+                if (resumo.sem_producao_horario) {
+                    elStatus.innerText = 'SEM PRODUÇÃO (01h–03h30)';
+                    elStatus.className = 'value text-gray';
+                } else {
+                    const ligada = Boolean(resumo.ligada);
+                    elStatus.innerText = ligada ? 'LIGADA' : 'PARADA';
+                    elStatus.className = ligada ? 'value text-success' : 'value text-red';
+                }
+
+                elTempo.innerText = resumo.tempo_parado_texto || formatarMinutosParaTexto(resumo.tempo_parado_seg || 0);
+                elUltima.innerText = resumo.hora_ultima_parada || '--:--:--';
+                elQtd.innerText = resumo.qtd_paradas ?? 0;
+
+                const eventosObj = dadosNorea?.eventos || {};
+                listaEventosNoreaDia = Object.values(eventosObj).sort((a, b) =>
+                    (b.hora_parada || '').localeCompare(a.hora_parada || '')
+                );
+                renderizarTabelaNorea(listaEventosNoreaDia, dataFormatada);
+            } catch (e) {
+                console.error('Erro ao buscar dados da Nórea:', e);
+            }
+        }
+
+        function renderizarTabelaNorea(eventos, dataFormatada) {
+            const tbody = document.getElementById('tbody-norea');
+            if (!eventos || eventos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Nenhuma parada registrada nesta data.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = eventos.map(ev => {
+                const emParada = !ev.hora_retorno;
+                const badge = emParada
+                    ? '<span class="badge-manual">PARADA AGORA</span>'
+                    : '<span class="badge-auto">RETORNOU</span>';
+                const duracao = ev.duracao_texto || formatarMinutosParaTexto(ev.duracao_seg || 0);
+                return `<tr>
+                    <td>${dataFormatada}</td>
+                    <td><strong>${ev.hora_parada || '--:--:--'}</strong></td>
+                    <td>${ev.hora_retorno || '<span style="color:#ef4444;font-weight:600;">Aguardando retorno</span>'}</td>
+                    <td><strong>${duracao}</strong></td>
+                    <td>${badge}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function filtrarTabelaNorea() {
+            const termo = document.getElementById('filtroTextoNorea').value.toLowerCase();
+            const dataFormatada = document.getElementById('dataBusca').value.split('-').reverse().join('/');
+            const filtrados = listaEventosNoreaDia.filter(ev =>
+                (ev.hora_parada || '').toLowerCase().includes(termo) ||
+                (ev.hora_retorno || '').toLowerCase().includes(termo) ||
+                (ev.status || '').toLowerCase().includes(termo)
+            );
+            renderizarTabelaNorea(filtrados, dataFormatada);
+        }
+
+        // --- REGISTROS GERAIS ---
         async function buscarRegistrosDia() {
             const data = document.getElementById('dataBusca').value;
             try {
@@ -1698,7 +1845,7 @@
                     } else if (valAdut >= ultimoAdutora) {
                         deltaAdut = valAdut - ultimoAdutora;
                     } else {
-                        deltaAdut = valAdut; // Virada de hora (reset do acumulador)
+                        deltaAdut = valAdut;
                     }
                     ultimoAdutora = valAdut;
                 }
@@ -1711,12 +1858,11 @@
                     } else if (valTanq >= ultimoTanques) {
                         deltaTanq = valTanq - ultimoTanques;
                     } else {
-                        deltaTanq = valTanq; // Virada de hora (reset do acumulador)
+                        deltaTanq = valTanq;
                     }
                     ultimoTanques = valTanq;
                 }
 
-                // Soma os dois consumos do minuto e multiplica por 60 para obter a projeção/média em m³/h
                 let somaMinuto = deltaAdut + deltaTanq;
                 let vazaoHoraria = Number((somaMinuto * 60).toFixed(1));
                 dadosVazaoHoraCombinada.push(vazaoHoraria);
@@ -1865,7 +2011,35 @@
             try {
                 let cabecalhos = [], linhasDados = [], linhaResumo = null;
 
-                if (viewAtiva === 'view-registros') {
+                if (viewAtiva === 'view-norea') {
+                    cabecalhos = ['Data', 'Horário Parada', 'Horário Retorno', 'Duração Parada', 'Status'];
+                    let totalSegPeriodo = 0;
+                    for (let i = 0; i < listaDatas.length; i++) {
+                        const dt = listaDatas[i];
+                        const diaSem = new Date(dt + 'T12:00:00').getDay();
+                        if (diaSem === 0) continue; // Ignora domingo
+                        statusBox.innerText = `⏳ Carregando Nórea ${dt.split('-').reverse().join('/')} (${i + 1}/${listaDatas.length})...`;
+                        const res = await fetch(`${FIREBASE_URL}/norea/${dt}.json?auth=${FIREBASE_SECRET}`);
+                        const dadosNorea = await res.json();
+                        if (!dadosNorea || !dadosNorea.eventos) continue;
+                        const arrEv = Object.values(dadosNorea.eventos).sort((a, b) =>
+                            (a.hora_parada || '').localeCompare(b.hora_parada || '')
+                        );
+                        arrEv.forEach(ev => {
+                            totalSegPeriodo += Number(ev.duracao_seg) || 0;
+                            linhasDados.push([
+                                dt.split('-').reverse().join('/'),
+                                ev.hora_parada || '--:--:--',
+                                ev.hora_retorno || 'Em aberto',
+                                ev.duracao_texto || formatarMinutosParaTexto(ev.duracao_seg || 0),
+                                ev.status || ''
+                            ]);
+                        });
+                    }
+                    if (linhasDados.length > 0) {
+                        linhaResumo = ['TOTAL PERÍODO', `${linhasDados.length} paradas`, '--', formatarMinutosParaTexto(totalSegPeriodo), 'Excl. Domingos e 01:00–03:30'];
+                    }
+                } else if (viewAtiva === 'view-registros') {
                     cabecalhos = ['Data', 'Hora', 'Descrição', 'Status / Modo'];
                     for (let i = 0; i < listaDatas.length; i++) {
                         const dt = listaDatas[i];
