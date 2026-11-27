@@ -325,6 +325,7 @@
             font-size: 26px;
             background: #f1f5f9;
             color: #64748b;
+            flex-shrink: 0;
         }
 
         .power-source-banner.copel .power-icon-box { background: #10b981; color: #ffffff; }
@@ -389,6 +390,198 @@
         .mode-chip.active-copel .dot { background: #10b981; }
         .mode-chip.active-gerador { background: #ffffff; color: #d97706; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
         .mode-chip.active-gerador .dot { background: #f59e0b; }
+
+        /* --- ESTILOS PROFISSIONAIS EXCLUSIVOS DA ABA NÓREA --- */
+        .norea-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .norea-kpi-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px 22px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .norea-kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        .norea-kpi-card.kpi-danger { border-left-color: #ef4444; }
+        .norea-kpi-card.kpi-warning { border-left-color: #f59e0b; }
+        .norea-kpi-card.kpi-primary { border-left-color: #3b82f6; }
+        .norea-kpi-card.kpi-success { border-left-color: #10b981; }
+
+        .norea-kpi-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .norea-kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #64748b;
+        }
+
+        .norea-kpi-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        .norea-kpi-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .norea-kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .kpi-danger .norea-kpi-icon { background: #fef2f2; color: #ef4444; }
+        .kpi-warning .norea-kpi-icon { background: #fffbeb; color: #f59e0b; }
+        .kpi-primary .norea-kpi-icon { background: #eff6ff; color: #3b82f6; }
+        .kpi-success .norea-kpi-icon { background: #ecfdf5; color: #10b981; }
+
+        .norea-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .norea-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .norea-title-group h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .norea-title-group span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .norea-filters-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .norea-search-input {
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            height: 38px;
+            min-width: 260px;
+            transition: all 0.2s;
+        }
+
+        .norea-search-input:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        .norea-pill-group {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            gap: 4px;
+        }
+
+        .norea-pill-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .norea-pill-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .tabela-norea-pro th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 13px 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tabela-norea-pro td {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-variant-numeric: tabular-nums;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .tabela-norea-pro tr.row-parada-ativa td {
+            background-color: #fef2f2;
+        }
+
+        .duracao-chip {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 12.5px;
+        }
+
+        .duracao-chip.alta {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
 
         .text-blue { color: var(--primary); }
         .text-water { color: var(--water); }
@@ -475,7 +668,7 @@
             white-space: nowrap;
             margin-bottom: 10px;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            border-radius: 8px;
             width: 100%;
         }
         .table-wrapper.active { display: block; }
@@ -491,8 +684,8 @@
 
         .linha-total-dia td { background-color: #e0f2fe !important; font-weight: bold; border-top: 2px solid #0284c7; border-bottom: 2px solid #0284c7; }
 
-        .badge-manual { background-color: #fee2e2; color: #ef4444; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #fca5a5; }
-        .badge-auto { background-color: #dcfce7; color: #10b981; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #86efac; }
+        .badge-manual { background-color: #fee2e2; color: #ef4444; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #fca5a5; }
+        .badge-auto { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #86efac; }
         .badge-copel { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #6ee7b7; }
         .badge-gerador { background-color: #fef3c7; color: #d97706; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #fcd34d; }
 
@@ -609,22 +802,38 @@
                 flex-direction: column;
                 width: 100%;
             }
-            .cards-grid {
+            .cards-grid, .norea-kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
-            .card {
-                padding: 14px 10px;
+            .card, .norea-kpi-card {
+                padding: 14px 12px;
                 min-width: 0;
             }
-            .card h3 {
-                font-size: 11px;
+            .card h3, .norea-kpi-label {
+                font-size: 10.5px;
                 white-space: normal;
                 line-height: 1.2;
-                margin-bottom: 6px;
+                margin-bottom: 4px;
             }
-            .card .value {
+            .card .value, .norea-kpi-value {
                 font-size: 19px;
+            }
+            .norea-kpi-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
+            }
+            .norea-filters-bar, .norea-search-input {
+                width: 100%;
+                min-width: 0;
+            }
+            .norea-pill-group {
+                width: 100%;
+            }
+            .norea-pill-btn {
+                flex: 1;
+                text-align: center;
             }
             .power-source-banner {
                 flex-direction: column;
@@ -1080,46 +1289,93 @@
 
         <!-- NÓREA (I 107.6) -->
         <div id="view-norea" class="view-section">
-            <h2 class="section-title">Indicadores da Nórea no Dia (Exclui Domingos e 01:00–03:30)</h2>
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Status Atual (I 107.6)</h3>
-                    <div class="value" id="norea-status-atual">--</div>
+            <!-- BANNER DE ESTADO EM TEMPO REAL -->
+            <div class="power-source-banner copel" id="banner-status-norea">
+                <div class="power-source-left">
+                    <div class="power-icon-box" id="icone-status-norea">🪝</div>
+                    <div class="power-text-group">
+                        <span class="power-eyebrow">Linha de Abate • Entrada CLP I 107.6</span>
+                        <div class="power-title" id="norea-status-atual">Carregando status...</div>
+                        <span class="power-subtitle" id="norea-subtitulo-status">Monitoramento contínuo (exclui domingos e janela 01:00–03:30)</span>
+                    </div>
                 </div>
-                <div class="card">
-                    <h3>Tempo Parado no Dia</h3>
-                    <div class="value text-red" id="norea-tempo-parado">--</div>
-                </div>
-                <div class="card">
-                    <h3>Última Parada</h3>
-                    <div class="value text-orange" id="norea-ultima-parada">--:--:--</div>
-                </div>
-                <div class="card">
-                    <h3>Qtd. de Paradas</h3>
-                    <div class="value text-blue" id="norea-qtd-paradas">0</div>
+                <div class="power-modes-switch">
+                    <div class="mode-chip active-copel" id="chip-norea-ligada"><span class="dot"></span><span>Nórea Ligada</span></div>
+                    <div class="mode-chip" id="chip-norea-parada"><span class="dot"></span><span>Nórea Parada</span></div>
                 </div>
             </div>
 
+            <!-- CARDS KPI EXECUTIVOS -->
+            <div class="norea-kpi-grid">
+                <div class="norea-kpi-card kpi-danger">
+                    <div class="norea-kpi-info">
+                        <span class="norea-kpi-label">Tempo Parado no Dia</span>
+                        <div class="norea-kpi-value text-red" id="norea-tempo-parado">0h 00min</div>
+                        <span class="norea-kpi-sub">Soma das paradas válidas</span>
+                    </div>
+                    <div class="norea-kpi-icon">⏱️</div>
+                </div>
+
+                <div class="norea-kpi-card kpi-warning">
+                    <div class="norea-kpi-info">
+                        <span class="norea-kpi-label">Última Parada Registrada</span>
+                        <div class="norea-kpi-value text-orange" id="norea-ultima-parada">--:--:--</div>
+                        <span class="norea-kpi-sub" id="norea-ultima-duracao">Sem ocorrências recentes</span>
+                    </div>
+                    <div class="norea-kpi-icon">🚨</div>
+                </div>
+
+                <div class="norea-kpi-card kpi-primary">
+                    <div class="norea-kpi-info">
+                        <span class="norea-kpi-label">Total de Paradas</span>
+                        <div class="norea-kpi-value text-blue" id="norea-qtd-paradas">0</div>
+                        <span class="norea-kpi-sub">Eventos únicos no turno</span>
+                    </div>
+                    <div class="norea-kpi-icon">🔢</div>
+                </div>
+
+                <div class="norea-kpi-card kpi-success">
+                    <div class="norea-kpi-info">
+                        <span class="norea-kpi-label">Média por Parada</span>
+                        <div class="norea-kpi-value text-success" id="norea-media-parada">0m 00s</div>
+                        <span class="norea-kpi-sub">Tempo médio de parada (MTTR)</span>
+                    </div>
+                    <div class="norea-kpi-icon">📊</div>
+                </div>
+            </div>
+
+            <!-- TABELA PROFISSIONAL DE PARADAS -->
             <div class="charts-container">
-                <div class="chart-header">
-                    <h3>Horários de Parada e Retorno da Nórea</h3>
-                    <div class="chart-controls">
-                        <input type="text" id="filtroTextoNorea" class="select-filtro" placeholder="Filtrar por horário ou status..." oninput="filtrarTabelaNorea()">
+                <div class="norea-table-header">
+                    <div class="norea-title-group">
+                        <h3>Histórico de Paradas e Retornos da Nórea</h3>
+                        <span id="norea-contador-exibicao">Exibindo eventos consolidados do dia</span>
+                    </div>
+
+                    <div class="norea-filters-bar">
+                        <div class="norea-pill-group">
+                            <button class="norea-pill-btn active" id="pill-norea-todos" onclick="mudarFiltroStatusNorea('todos', this)">Todas</button>
+                            <button class="norea-pill-btn" id="pill-norea-abertas" onclick="mudarFiltroStatusNorea('aberta', this)">Em Aberto</button>
+                            <button class="norea-pill-btn" id="pill-norea-concluidas" onclick="mudarFiltroStatusNorea('retornou', this)">Concluídas</button>
+                        </div>
+                        <input type="text" id="filtroTextoNorea" class="norea-search-input" placeholder="🔍 Buscar por horário ou status..." oninput="filtrarTabelaNorea()">
                     </div>
                 </div>
-                <div class="table-wrapper active" style="max-height: 450px;">
-                    <table>
+
+                <div class="table-wrapper active" style="max-height: 460px;">
+                    <table class="tabela-norea-pro">
                         <thead>
                             <tr>
+                                <th style="width: 60px;">#</th>
                                 <th>Data</th>
                                 <th>Horário Parada</th>
                                 <th>Horário Retorno</th>
-                                <th>Duração Parada</th>
-                                <th>Status</th>
+                                <th>Duração da Parada</th>
+                                <th>Status do Evento</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-norea">
-                            <tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Carregando dados da Nórea...</td></tr>
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 25px;">Carregando dados da Nórea...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1201,6 +1457,7 @@
         let dadosAcumulados = {};
         let listaRegistrosDia = [];
         let listaEventosNoreaDia = [];
+        let filtroStatusNoreaAtual = 'todos';
 
         window.onload = () => {
             atualizarRelogio();
@@ -1635,12 +1892,65 @@
             document.getElementById('tbody-utilidades').innerHTML = htmlUtilidades;
         }
 
-        // --- FUNÇÕES DA NÓREA ---
+        // --- FUNÇÕES PROFISSIONAIS DA NÓREA ---
         function formatarMinutosParaTexto(seg) {
-            const totalMin = Math.round((Number(seg) || 0) / 60);
+            const totalSeg = Math.max(0, Math.round(Number(seg) || 0));
+            const totalMin = Math.floor(totalSeg / 60);
             const h = Math.floor(totalMin / 60);
             const m = totalMin % 60;
             return `${h}h ${String(m).padStart(2, '0')}min`;
+        }
+
+        function formatarMediaSegundos(seg) {
+            const s = Math.max(0, Math.round(Number(seg) || 0));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${m}m ${String(r).padStart(2, '0')}s`;
+        }
+
+        function consolidarEventosNorea(eventosObj) {
+            if (!eventosObj) return [];
+            const mapa = new Map();
+            Object.values(eventosObj).forEach(ev => {
+                if (!ev || !ev.hora_parada) return;
+                const chave = ev.hora_parada.trim();
+                const existente = mapa.get(chave);
+                // Prioriza o registro que já possui hora_retorno preenchida
+                if (!existente || (!existente.hora_retorno && ev.hora_retorno)) {
+                    mapa.set(chave, ev);
+                }
+            });
+            return Array.from(mapa.values()).sort((a, b) =>
+                (b.hora_parada || '').localeCompare(a.hora_parada || '')
+            );
+        }
+
+        function atualizarBannerNorea(estado, titulo, subtitulo) {
+            const banner = document.getElementById('banner-status-norea');
+            const icone = document.getElementById('icone-status-norea');
+            const elTitulo = document.getElementById('norea-status-atual');
+            const elSub = document.getElementById('norea-subtitulo-status');
+            const chipLigada = document.getElementById('chip-norea-ligada');
+            const chipParada = document.getElementById('chip-norea-parada');
+
+            banner.classList.remove('copel', 'gerador', 'alerta');
+            chipLigada.classList.remove('active-copel');
+            chipParada.classList.remove('active-gerador');
+
+            if (estado === 'ligada') {
+                banner.classList.add('copel');
+                icone.innerText = '✅';
+                chipLigada.classList.add('active-copel');
+            } else if (estado === 'parada') {
+                banner.classList.add('alerta');
+                icone.innerText = '🛑';
+                chipParada.classList.add('active-gerador');
+            } else {
+                icone.innerText = '⏸️';
+            }
+
+            elTitulo.innerText = titulo;
+            elSub.innerText = subtitulo;
         }
 
         async function buscarDadosNorea() {
@@ -1648,20 +1958,22 @@
             const dataFormatada = data.split('-').reverse().join('/');
             const diaSemana = new Date(data + 'T12:00:00').getDay(); // 0 = Domingo
 
-            const elStatus = document.getElementById('norea-status-atual');
             const elTempo = document.getElementById('norea-tempo-parado');
             const elUltima = document.getElementById('norea-ultima-parada');
+            const elUltimaDur = document.getElementById('norea-ultima-duracao');
             const elQtd = document.getElementById('norea-qtd-paradas');
+            const elMedia = document.getElementById('norea-media-parada');
             const tbody = document.getElementById('tbody-norea');
 
             if (diaSemana === 0) {
-                elStatus.innerText = 'SEM ABATE';
-                elStatus.className = 'value text-gray';
+                atualizarBannerNorea('inativo', 'Sem Abate Programado (Domingo)', 'Monitoramento suspenso automaticamente aos domingos');
                 elTempo.innerText = '0h 00min';
                 elUltima.innerText = '--:--:--';
+                elUltimaDur.innerText = 'Domingo sem expediente';
                 elQtd.innerText = '0';
+                elMedia.innerText = '0m 00s';
                 listaEventosNoreaDia = [];
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Domingo — sem abate programado.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 28px;">Domingo — sem abate programado.</td></tr>`;
                 return;
             }
 
@@ -1669,48 +1981,73 @@
                 const res = await fetch(`${FIREBASE_URL}/norea/${data}.json?auth=${FIREBASE_SECRET}`);
                 const dadosNorea = await res.json();
 
+                listaEventosNoreaDia = consolidarEventosNorea(dadosNorea?.eventos);
                 const resumo = dadosNorea?.resumo || {};
+
+                // Calcula totais reais consolidados (evita duplicidade e corrige campos vazios)
+                const totalSegConsolidado = listaEventosNoreaDia.reduce((acc, ev) => acc + (Number(ev.duracao_seg) || 0), 0);
+                const qtdConsolidada = listaEventosNoreaDia.length;
+                const ultimoEvento = listaEventosNoreaDia[0] || null;
+                const temParadaAberta = listaEventosNoreaDia.some(ev => !ev.hora_retorno);
+
                 if (resumo.sem_producao_horario) {
-                    elStatus.innerText = 'SEM PRODUÇÃO (01h–03h30)';
-                    elStatus.className = 'value text-gray';
+                    atualizarBannerNorea('inativo', 'Fora de Produção (01:00 – 03:30)', 'Janela de higienização e intervalo operacional');
+                } else if (temParadaAberta || resumo.ligada === false) {
+                    atualizarBannerNorea('parada', 'NÓREA PARADA', `Parada iniciada às ${ultimoEvento?.hora_parada || '--:--:--'} • Aguardando retorno`);
                 } else {
-                    const ligada = Boolean(resumo.ligada);
-                    elStatus.innerText = ligada ? 'LIGADA' : 'PARADA';
-                    elStatus.className = ligada ? 'value text-success' : 'value text-red';
+                    atualizarBannerNorea('ligada', 'Nórea em Operação Normal', 'Linha de abate operando continuamente (I 107.6 ativo)');
                 }
 
-                elTempo.innerText = resumo.tempo_parado_texto || formatarMinutosParaTexto(resumo.tempo_parado_seg || 0);
-                elUltima.innerText = resumo.hora_ultima_parada || '--:--:--';
-                elQtd.innerText = resumo.qtd_paradas ?? 0;
+                elTempo.innerText = formatarMinutosParaTexto(totalSegConsolidado || resumo.tempo_parado_seg || 0);
+                elUltima.innerText = ultimoEvento?.hora_parada || resumo.hora_ultima_parada || '--:--:--';
+                elUltimaDur.innerText = ultimoEvento
+                    ? (ultimoEvento.hora_retorno ? `Retornou às ${ultimoEvento.hora_retorno} (${ultimoEvento.duracao_texto || formatarMinutosParaTexto(ultimoEvento.duracao_seg)})` : 'Parada em andamento')
+                    : 'Nenhuma parada hoje';
 
-                const eventosObj = dadosNorea?.eventos || {};
-                listaEventosNoreaDia = Object.values(eventosObj).sort((a, b) =>
-                    (b.hora_parada || '').localeCompare(a.hora_parada || '')
-                );
-                renderizarTabelaNorea(listaEventosNoreaDia, dataFormatada);
+                elQtd.innerText = qtdConsolidada;
+                const mediaSeg = qtdConsolidada > 0 ? totalSegConsolidado / qtdConsolidada : 0;
+                elMedia.innerText = formatarMediaSegundos(mediaSeg);
+
+                filtrarTabelaNorea();
             } catch (e) {
                 console.error('Erro ao buscar dados da Nórea:', e);
             }
         }
 
+        function mudarFiltroStatusNorea(status, btn) {
+            filtroStatusNoreaAtual = status;
+            document.querySelectorAll('.norea-pill-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            filtrarTabelaNorea();
+        }
+
         function renderizarTabelaNorea(eventos, dataFormatada) {
             const tbody = document.getElementById('tbody-norea');
+            const contador = document.getElementById('norea-contador-exibicao');
+            if (contador) {
+                contador.innerText = `Exibindo ${eventos.length} de ${listaEventosNoreaDia.length} parada(s) consolidada(s)`;
+            }
+
             if (!eventos || eventos.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 25px;">Nenhuma parada registrada nesta data.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 28px;">Nenhuma parada encontrada para o filtro selecionado.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = eventos.map(ev => {
+            tbody.innerHTML = eventos.map((ev, idx) => {
                 const emParada = !ev.hora_retorno;
+                const duracaoSeg = Number(ev.duracao_seg) || 0;
+                const duracaoTexto = emParada ? 'Em aberto' : (ev.duracao_texto || formatarMinutosParaTexto(duracaoSeg));
+                const classeDuracao = duracaoSeg >= 300 ? 'duracao-chip alta' : 'duracao-chip';
                 const badge = emParada
-                    ? '<span class="badge-manual">PARADA AGORA</span>'
-                    : '<span class="badge-auto">RETORNOU</span>';
-                const duracao = ev.duracao_texto || formatarMinutosParaTexto(ev.duracao_seg || 0);
-                return `<tr>
+                    ? '<span class="badge-manual">● PARADA AGORA</span>'
+                    : '<span class="badge-auto">✓ RETORNOU</span>';
+
+                return `<tr class="${emParada ? 'row-parada-ativa' : ''}">
+                    <td style="color: #94a3b8; font-weight: 700;">#${eventos.length - idx}</td>
                     <td>${dataFormatada}</td>
-                    <td><strong>${ev.hora_parada || '--:--:--'}</strong></td>
-                    <td>${ev.hora_retorno || '<span style="color:#ef4444;font-weight:600;">Aguardando retorno</span>'}</td>
-                    <td><strong>${duracao}</strong></td>
+                    <td><strong style="color: #0f172a;">${ev.hora_parada || '--:--:--'}</strong></td>
+                    <td>${ev.hora_retorno ? `<span style="color: #334155; font-weight: 600;">${ev.hora_retorno}</span>` : '<span style="color:#ef4444;font-weight:700;">Aguardando retorno...</span>'}</td>
+                    <td><span class="${classeDuracao}">${duracaoTexto}</span></td>
                     <td>${badge}</td>
                 </tr>`;
             }).join('');
@@ -1719,11 +2056,16 @@
         function filtrarTabelaNorea() {
             const termo = document.getElementById('filtroTextoNorea').value.toLowerCase();
             const dataFormatada = document.getElementById('dataBusca').value.split('-').reverse().join('/');
-            const filtrados = listaEventosNoreaDia.filter(ev =>
-                (ev.hora_parada || '').toLowerCase().includes(termo) ||
-                (ev.hora_retorno || '').toLowerCase().includes(termo) ||
-                (ev.status || '').toLowerCase().includes(termo)
-            );
+            const filtrados = listaEventosNoreaDia.filter(ev => {
+                const emParada = !ev.hora_retorno;
+                if (filtroStatusNoreaAtual === 'aberta' && !emParada) return false;
+                if (filtroStatusNoreaAtual === 'retornou' && emParada) return false;
+
+                return (ev.hora_parada || '').toLowerCase().includes(termo) ||
+                    (ev.hora_retorno || '').toLowerCase().includes(termo) ||
+                    (ev.status || '').toLowerCase().includes(termo) ||
+                    (emParada ? 'parada agora' : 'retornou').includes(termo);
+            });
             renderizarTabelaNorea(filtrados, dataFormatada);
         }
 
@@ -2022,9 +2364,7 @@
                         const res = await fetch(`${FIREBASE_URL}/norea/${dt}.json?auth=${FIREBASE_SECRET}`);
                         const dadosNorea = await res.json();
                         if (!dadosNorea || !dadosNorea.eventos) continue;
-                        const arrEv = Object.values(dadosNorea.eventos).sort((a, b) =>
-                            (a.hora_parada || '').localeCompare(b.hora_parada || '')
-                        );
+                        const arrEv = consolidarEventosNorea(dadosNorea.eventos).reverse();
                         arrEv.forEach(ev => {
                             totalSegPeriodo += Number(ev.duracao_seg) || 0;
                             linhasDados.push([
@@ -2032,7 +2372,7 @@
                                 ev.hora_parada || '--:--:--',
                                 ev.hora_retorno || 'Em aberto',
                                 ev.duracao_texto || formatarMinutosParaTexto(ev.duracao_seg || 0),
-                                ev.status || ''
+                                ev.hora_retorno ? 'RETORNOU' : 'PARADA AGORA'
                             ]);
                         });
                     }
