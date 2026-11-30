@@ -1296,7 +1296,7 @@
                     <div class="power-text-group">
                         <span class="power-eyebrow">Linha de Abate • Entrada CLP I 107.6</span>
                         <div class="power-title" id="norea-status-atual">Carregando status...</div>
-                        <span class="power-subtitle" id="norea-subtitulo-status">Monitoramento contínuo (exclui domingos e janela 23:50–03:30)</span>
+                        <span class="power-subtitle" id="norea-subtitulo-status">Monitoramento contínuo (exclui domingos e janela 23:50–03:20)</span>
                     </div>
                 </div>
                 <div class="power-modes-switch">
@@ -1991,7 +1991,7 @@
                 const temParadaAberta = listaEventosNoreaDia.some(ev => !ev.hora_retorno);
 
                 if (resumo.sem_producao_horario) {
-                    atualizarBannerNorea('inativo', 'Fora de Produção (23:50 – 03:30)', 'Janela de higienização e intervalo operacional');
+                    atualizarBannerNorea('inativo', 'Fora de Produção (23:50 – 03:20)', 'Janela de higienização e intervalo operacional');
                 } else if (temParadaAberta || resumo.ligada === false) {
                     atualizarBannerNorea('parada', 'NÓREA PARADA', `Parada iniciada às ${ultimoEvento?.hora_parada || '--:--:--'} • Aguardando retorno`);
                 } else {
@@ -2377,7 +2377,7 @@
                         });
                     }
                     if (linhasDados.length > 0) {
-                        linhaResumo = ['TOTAL PERÍODO', `${linhasDados.length} paradas`, '--', formatarMinutosParaTexto(totalSegPeriodo), 'Excl. Domingos e 23:50–03:30'];
+                        linhaResumo = ['TOTAL PERÍODO', `${linhasDados.length} paradas`, '--', formatarMinutosParaTexto(totalSegPeriodo), 'Excl. Domingos e 23:50–03:20'];
                     }
                 } else if (viewAtiva === 'view-registros') {
                     cabecalhos = ['Data', 'Hora', 'Descrição', 'Status / Modo'];
