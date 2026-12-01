@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisório Industrial - Reaproveitamento Animal</title>
+
+    <!-- Bibliotecas Gráficos e Exportação -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #94a3b8;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 1000;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar h2 {
+            font-size: 19px;
+            text-align: center;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 15px;
+            border-left: 4px solid transparent;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: var(--sidebar-hover);
+        }
+
+        .menu-item.active {
+            border-left-color: var(--primary);
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            padding-bottom: 90px;
+            min-width: 0;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+        }
+
+        .scada-clock-box {
+            display: inline-flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            padding: 5px 14px;
+            gap: 12px;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+            height: 40px;
+        }
+
+        .scada-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-right: 12px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .scada-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+            animation: pulsoScada 2s infinite;
+        }
+
+        .scada-status-text {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #059669;
+            text-transform: uppercase;
+        }
+
+        .scada-datetime {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scada-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: capitalize;
+        }
+
+        .scada-time {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes pulsoScada {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+            50% { opacity: 0.5; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.1); }
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .export-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .date-picker,
+        .select-filtro {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            height: 40px;
+        }
+
+        .btn-atualizar {
+            padding: 8px 15px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-atualizar:hover {
+            filter: brightness(1.1);
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--text-main);
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card h3 {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .card .value {
+            font-size: 24px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .power-source-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 26px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+            transition: all 0.4s ease;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .power-source-banner.copel {
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            border-color: #a7f3d0;
+        }
+
+        .power-source-banner.gerador {
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+            border-color: #fde68a;
+        }
+
+        .power-source-banner.alerta {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+            border-color: #fecaca;
+        }
+
+        .power-source-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .power-icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            background: #f1f5f9;
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        .power-source-banner.copel .power-icon-box { background: #10b981; color: #ffffff; }
+        .power-source-banner.gerador .power-icon-box { background: #f59e0b; color: #ffffff; }
+        .power-source-banner.alerta .power-icon-box { background: #ef4444; color: #ffffff; }
+
+        .power-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .power-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: #64748b;
+        }
+
+        .power-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .power-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .power-modes-switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .mode-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .mode-chip .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+
+        .mode-chip.active-copel { background: #ffffff; color: #059669; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .mode-chip.active-copel .dot { background: #10b981; }
+        .mode-chip.active-gerador { background: #ffffff; color: #d97706; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .mode-chip.active-gerador .dot { background: #f59e0b; }
+
+        .text-blue { color: var(--primary); }
+        .text-success { color: var(--success); }
+        .text-orange { color: var(--warning); }
+        .text-red { color: var(--danger); }
+        .text-purple { color: var(--purple); }
+        .text-gray { color: var(--gray); }
+
+        .charts-container {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .chart-range-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-range {
+            padding: 6px 10px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .btn-range.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 360px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .chart-wrapper.hidden { display: none; }
+
+        .view-toggle-btns { display: flex; gap: 5px; }
+        .btn-toggle {
+            padding: 6px 12px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #475569;
+        }
+        .btn-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .table-wrapper {
+            display: none;
+            max-height: 420px;
+            overflow-y: auto;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 100%;
+        }
+        .table-wrapper.active { display: block; }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+        th { background: #f1f5f9; position: sticky; top: 0; padding: 10px; text-align: center; border-bottom: 2px solid #cbd5e1; z-index: 10; }
+        td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; background-color: #ffffff; }
+        tr:hover td { background-color: #f8fafc; }
+
+        .tabela-congelada th:nth-child(1), .tabela-congelada td:nth-child(1) { position: sticky; left: 0; min-width: 105px; z-index: 20; background-color: #ffffff; }
+        .tabela-congelada th:nth-child(2), .tabela-congelada td:nth-child(2) { position: sticky; left: 105px; min-width: 75px; z-index: 20; border-right: 2px solid #cbd5e1; background-color: #ffffff; }
+        .tabela-congelada th:nth-child(1), .tabela-congelada th:nth-child(2) { z-index: 30; background-color: #e2e8f0; }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 250px;
+            width: calc(100vw - 250px);
+            background-color: var(--sidebar-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            z-index: 500;
+            border-top: 1px solid #334155;
+        }
+        .footer strong { color: #ffffff; }
+
+        /* MODAL EXPORTAÇÃO */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+            padding: 15px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: #ffffff; width: 100%; max-width: 460px;
+            border-radius: 14px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .modal-header { background: var(--sidebar-bg); color: white; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .modal-close { background: none; border: none; color: #cbd5e1; font-size: 22px; cursor: pointer; }
+        .modal-body { padding: 24px; }
+        .modal-info-aba { background: #f1f5f9; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #475569; margin-bottom: 18px; border-left: 4px solid var(--primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: #475569; text-transform: uppercase; }
+        .atalhos-periodo { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn-atalho { flex: 1; padding: 7px 10px; font-size: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; color: #334155; font-weight: 500; }
+        .btn-atalho:hover { background: #e2e8f0; }
+        .progress-status { display: none; margin-top: 15px; padding: 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 13px; text-align: center; font-weight: 500; }
+        .modal-footer { padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-cancelar { padding: 9px 16px; background: #e2e8f0; color: #475569; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-confirmar-export { padding: 9px 20px; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+        /* RESPONSIVIDADE / MEDIA QUERIES PARA CELULAR */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-x: hidden;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: auto;
+                left: auto;
+            }
+            .sidebar-header {
+                justify-content: space-between;
+                padding: 15px 20px;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-items {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--sidebar-bg);
+                z-index: 1001;
+                max-height: 300px;
+                overflow-y: auto;
+            }
+            .nav-items.open {
+                display: flex;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+                padding-bottom: 90px;
+                width: 100%;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            .header h1 {
+                font-size: 21px;
+                text-align: center;
+            }
+            .header-controls {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+            .scada-clock-box {
+                width: 100%;
+                justify-content: center;
+            }
+            .date-picker, .select-filtro, .btn-atualizar {
+                width: 100%;
+            }
+            .export-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .card {
+                padding: 14px 12px;
+                min-width: 0;
+            }
+            .card h3 {
+                font-size: 10.5px;
+                white-space: normal;
+                line-height: 1.2;
+                margin-bottom: 4px;
+            }
+            .card .value {
+                font-size: 19px;
+            }
+            .power-source-banner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .power-modes-switch {
+                justify-content: center;
+            }
+            .chart-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .chart-controls {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+            .chart-range-btns, .view-toggle-btns {
+                width: 100%;
+                display: flex;
+            }
+            .btn-range, .btn-toggle {
+                flex: 1;
+                text-align: center;
+            }
+            .chart-wrapper {
+                height: 280px;
+            }
+            .footer {
+                left: 0;
+                width: 100vw;
+                font-size: 11px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Reaproveitamento Animal</h2>
+            <button class="hamburger" onclick="toggleMenu()">☰</button>
+        </div>
+        <div class="nav-items" id="navItems">
+            <div class="menu-item active" onclick="fecharMenuMobile()">⚡ Energia</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1 id="titulo-pagina">Energia - Reaproveitamento Animal</h1>
+            <div class="header-controls">
+                <div class="scada-clock-box">
+                    <div class="scada-status">
+                        <span class="scada-status-dot"></span>
+                        <span class="scada-status-text">Online</span>
+                    </div>
+                    <div class="scada-datetime">
+                        <span class="scada-date" id="relogio-data">--/--/----</span>
+                        <span class="scada-time" id="relogio-hora">--:--:--</span>
+                    </div>
+                </div>
+
+                <input type="date" id="dataBusca" class="date-picker">
+                <button class="btn-atualizar" onclick="buscarHistorico()">🔄 Carregar Dia</button>
+                <div class="export-group">
+                    <button class="btn-atualizar" style="background: #10b981;" onclick="abrirModalExportacao('excel')">📊 Exportar Excel</button>
+                    <button class="btn-atualizar" style="background: #ef4444;" onclick="abrirModalExportacao('pdf')">📄 Exportar PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS DE ALIMENTAÇÃO -->
+        <div class="power-source-banner" id="card-fonte-alimentacao">
+            <div class="power-source-left">
+                <div class="power-icon-box" id="icone-fonte-alimentacao">⚡</div>
+                <div class="power-text-group">
+                    <span class="power-eyebrow">Status de Alimentação da Planta</span>
+                    <div class="power-title" id="titulo-fonte-alimentacao">Verificando fonte de energia...</div>
+                    <span class="power-subtitle" id="subtitulo-fonte-alimentacao">Sincronizando leitura com o painel principal</span>
+                </div>
+            </div>
+            <div class="power-modes-switch">
+                <div class="mode-chip" id="chip-copel"><span class="dot"></span><span>Rede Copel</span></div>
+                <div class="mode-chip" id="chip-gerador"><span class="dot"></span><span>Rede Geradores</span></div>
+            </div>
+        </div>
+
+        <!-- RESUMO GERAL & GASTO MÊS -->
+        <h2 class="section-title">Resumo Geral (Reaproveitamento Animal)</h2>
+        <div class="cards-grid">
+            <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-reaproveitamento">--</span> kW</div></div>
+            <div class="card"><h3>Tensão Atual</h3><div class="value text-blue"><span id="rt-tensao-reaproveitamento">--</span> V</div></div>
+            <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-reaproveitamento">--</span> kWh</div></div>
+            <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-reaproveitamento">--</span> kWh/h</div></div>
+            <div class="card"><h3>Acumulado Mensal</h3><div class="value text-purple"><span id="rt-mensal-reaproveitamento">--</span> kWh</div></div>
+            <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-reaproveitamento">--</span></div></div>
+            <div class="card"><h3>Custo Acumulado mês</h3><div class="value text-red">R$ <span id="rt-custo-mensal-reaproveitamento">--</span></div></div>
+        </div>
+
+        <!-- GRÁFICO E TABELA -->
+        <div class="charts-container">
+            <div class="chart-header">
+                <h3>Histórico de Tensão e Potência — Reaproveitamento Animal (DB 34)</h3>
+                <div class="chart-controls">
+                    <select id="filtroVariavel" class="select-filtro" onchange="desenharGraficos()">
+                        <option value="potencia">Potência (kW)</option>
+                        <option value="tensao">Tensão (V)</option>
+                    </select>
+                    <div class="chart-range-btns">
+                        <button class="btn-range active" id="btn-janela-2h-energia" onclick="mudarJanelaTempo(120)">🔍 Últimas 2h</button>
+                        <button class="btn-range" id="btn-janela-dia-energia" onclick="mudarJanelaTempo('tudo')">📈 Dia Todo</button>
+                    </div>
+                    <div class="view-toggle-btns">
+                        <button class="btn-toggle active" id="btn-graf-energia" onclick="alternarVisao('grafico')">📊 Gráfico</button>
+                        <button class="btn-toggle" id="btn-tab-energia" onclick="alternarVisao('tabela')">📋 Tabela</button>
+                    </div>
+                </div>
+            </div>
+            <div id="wrapper-graf-energia" class="chart-wrapper"><canvas id="graficoEnergia"></canvas></div>
+            <div id="wrapper-tab-energia" class="table-wrapper">
+                <table class="tabela-congelada">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Reaproveitamento Tensão (V)</th>
+                            <th>Reaproveitamento Potência (kW)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-energia"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EXPORTAÇÃO POR PERÍODO -->
+    <div class="modal-overlay" id="modalExportacao">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTituloExportacao">📥 Exportar Relatório por Período</h3>
+                <button class="modal-close" onclick="fecharModalExportacao()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-aba" id="modalSubtituloSetor">Setor selecionado</div>
+                <div class="atalhos-periodo">
+                    <button class="btn-atalho" onclick="definirAtalhoPeriodo(0)">Hoje</button>
+                    <button class="btn-atalho" onclick="definirAtalhoPeriodo(7)">Últimos 7 dias</button>
+                    <button class="btn-atalho" onclick="definirAtalhoPeriodo(15)">Últimos 15 dias</button>
+                    <button class="btn-atalho" onclick="definirAtalhoMesAtual()">Mês Atual</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exportDataInicio">Data Inicial</label>
+                        <input type="date" id="exportDataInicio" class="date-picker">
+                    </div>
+                    <div class="form-group">
+                        <label for="exportDataFim">Data Final</label>
+                        <input type="date" id="exportDataFim" class="date-picker">
+                    </div>
+                </div>
+                <div class="progress-status" id="statusExportacao">⏳ Buscando dados no servidor... aguarde.</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancelar" onclick="fecharModalExportacao()">Cancelar</button>
+                <button class="btn-confirmar-export" id="btnConfirmarExportacao" onclick="processarExportacaoPeriodo()">Gerar Arquivo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">produzido por <strong>FERNANDO MACIEL</strong></div>
+
+    <script>
+        const FIREBASE_URL = 'https://planta-supervisorio-default-rtdb.firebaseio.com';
+        const FIREBASE_SECRET = 'CR79C5ymIpFJyFnNeLXDkMrBDMkrKYP7afhQ0LUF';
+        const TARIFA_KWH = 0.50;
+        const FATOR_PERDA_TRAFO = 1.02;
+
+        let formatoExportacaoAtual = 'excel';
+        let janelaTempoAtual = 120;
+        let graficoEnergiaObj = null;
+        let dadosAcumulados = {};
+
+        window.onload = () => {
+            atualizarRelogio();
+            setInterval(atualizarRelogio, 1000);
+
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('dataBusca').value = hoje;
+            document.getElementById('exportDataInicio').value = hoje;
+            document.getElementById('exportDataFim').value = hoje;
+
+            buscarHistorico();
+            buscarTempoReal();
+
+            setInterval(() => {
+                buscarTempoReal();
+                if (document.getElementById('dataBusca').value === new Date().toISOString().split('T')[0]) {
+                    buscarHistoricoSilencioso();
+                }
+            }, 30000);
+        };
+
+        function atualizarRelogio() {
+            const agora = new Date();
+            const diaSemana = agora.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+            const dataStr = agora.toLocaleDateString('pt-BR');
+            const horaStr = agora.toLocaleTimeString('pt-BR');
+            document.getElementById('relogio-data').innerText = `${diaSemana}, ${dataStr}`;
+            document.getElementById('relogio-hora').innerText = horaStr;
+        }
+
+        function toggleMenu() { document.getElementById('navItems').classList.toggle('open'); }
+        function fecharMenuMobile() { document.getElementById('navItems').classList.remove('open'); }
+
+        function alternarVisao(tipo) {
+            document.getElementById('btn-graf-energia').classList.remove('active');
+            document.getElementById('btn-tab-energia').classList.remove('active');
+            document.getElementById(`btn-${tipo === 'grafico' ? 'graf' : 'tab'}-energia`).classList.add('active');
+
+            if (tipo === 'grafico') {
+                document.getElementById('wrapper-graf-energia').classList.remove('hidden');
+                document.getElementById('wrapper-tab-energia').classList.remove('active');
+            } else {
+                document.getElementById('wrapper-graf-energia').classList.add('hidden');
+                document.getElementById('wrapper-tab-energia').classList.add('active');
+            }
+        }
+
+        function mudarJanelaTempo(valor) {
+            janelaTempoAtual = valor;
+            document.getElementById('btn-janela-2h-energia').classList.remove('active');
+            document.getElementById('btn-janela-dia-energia').classList.remove('active');
+            if (valor === 120) document.getElementById('btn-janela-2h-energia').classList.add('active');
+            else document.getElementById('btn-janela-dia-energia').classList.add('active');
+            desenharGraficos();
+        }
+
+        function formatarBR(valor, casas = 1) {
+            if (valor === undefined || valor === null || valor === '--') return '--';
+            const num = Number(valor);
+            if (isNaN(num) || !isFinite(num)) return '--';
+            return num.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+        }
+
+        function atualizarCardNumerico(id, valor, casas = 1) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (valor !== undefined && valor !== null && valor !== '--') {
+                const num = Number(valor);
+                if (!isNaN(num) && isFinite(num)) {
+                    el.innerText = num.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+                }
+            }
+        }
+
+        function atualizarIndicadorFonteEnergia(copelAtivo, geradorAtivo) {
+            const banner = document.getElementById('card-fonte-alimentacao');
+            const icone = document.getElementById('icone-fonte-alimentacao');
+            const titulo = document.getElementById('titulo-fonte-alimentacao');
+            const subtitulo = document.getElementById('subtitulo-fonte-alimentacao');
+            const chipCopel = document.getElementById('chip-copel');
+            const chipGerador = document.getElementById('chip-gerador');
+
+            if (!banner || !titulo) return;
+            banner.classList.remove('copel', 'gerador', 'alerta');
+            chipCopel.classList.remove('active-copel');
+            chipGerador.classList.remove('active-gerador');
+
+            if (copelAtivo && !geradorAtivo) {
+                banner.classList.add('copel');
+                icone.innerText = '⚡';
+                titulo.innerText = 'Alimentação pela Rede Copel';
+                subtitulo.innerText = 'Operação normal pela concessionária';
+                chipCopel.classList.add('active-copel');
+            } else if (geradorAtivo && !copelAtivo) {
+                banner.classList.add('gerador');
+                icone.innerText = '🔋';
+                titulo.innerText = 'Alimentação pela Rede de Geradores';
+                subtitulo.innerText = 'Planta operando em geração própria';
+                chipGerador.classList.add('active-gerador');
+            } else if (copelAtivo && geradorAtivo) {
+                banner.classList.add('alerta');
+                icone.innerText = '⚠️';
+                titulo.innerText = 'Transferência / Paralelismo';
+                subtitulo.innerText = 'Sinal simultâneo Copel e Geradores';
+                chipCopel.classList.add('active-copel');
+                chipGerador.classList.add('active-gerador');
+            } else {
+                banner.classList.add('alerta');
+                icone.innerText = '🔌';
+                titulo.innerText = 'Sem Confirmação de Rede';
+                subtitulo.innerText = 'Nenhuma fonte ativa detectada';
+            }
+        }
+
+        async function buscarTempoReal() {
+            try {
+                const [resTR, resAcum] = await Promise.all([
+                    fetch(`${FIREBASE_URL}/tempo_real.json?auth=${FIREBASE_SECRET}`),
+                    fetch(`${FIREBASE_URL}/acumulados_mes.json?auth=${FIREBASE_SECRET}`)
+                ]);
+                const dados = await resTR.json();
+                const dadosAcum = await resAcum.json();
+
+                if (dados) {
+                    atualizarIndicadorFonteEnergia(Boolean(dados.i4099_0_copel), Boolean(dados.i4099_1_gerador));
+
+                    const potReap = (dados.reaproveitamento_potencia || 0) * FATOR_PERDA_TRAFO;
+                    const tensaoReap = dados.reaproveitamento_tensao || 0;
+
+                    atualizarCardNumerico('rt-pot-reaproveitamento', potReap, 1);
+                    atualizarCardNumerico('rt-tensao-reaproveitamento', tensaoReap, 1);
+                }
+
+                if (dadosAcum) {
+                    const kwhMesReap = (dadosAcum.reaproveitamento || 0) * FATOR_PERDA_TRAFO;
+                    atualizarCardNumerico('rt-mensal-reaproveitamento', kwhMesReap, 1);
+                    atualizarCardNumerico('rt-custo-mensal-reaproveitamento', kwhMesReap * TARIFA_KWH, 2);
+                }
+            } catch (e) {}
+        }
+
+        async function buscarHistorico() {
+            const data = document.getElementById('dataBusca').value;
+            dadosAcumulados = {};
+            const url = `${FIREBASE_URL}/historico/${data}.json?auth=${FIREBASE_SECRET}`;
+
+            try {
+                const res = await fetch(url);
+                const dadosDia = await res.json();
+                if (dadosDia && Object.keys(dadosDia).length > 0) {
+                    dadosAcumulados = dadosDia;
+                } else {
+                    alert(`Não há registros salvos no Firebase para o dia ${data.split('-').reverse().join('/')}.`);
+                }
+                desenharGraficos();
+                preencherTabela(data);
+            } catch (e) {
+                console.error("Erro ao buscar histórico:", e);
+            }
+        }
+
+        async function buscarHistoricoSilencioso() {
+            const data = document.getElementById('dataBusca').value;
+            try {
+                const res = await fetch(`${FIREBASE_URL}/historico/${data}.json?auth=${FIREBASE_SECRET}`);
+                const dadosDia = await res.json();
+                if (dadosDia && Object.keys(dadosDia).length > 0) {
+                    dadosAcumulados = dadosDia;
+                    desenharGraficos();
+                    preencherTabela(data);
+                }
+            } catch (e) {}
+        }
+
+        function preencherTabela(data) {
+            const horas = Object.keys(dadosAcumulados).sort((a, b) => b.localeCompare(a));
+            let htmlEnergia = '';
+            let kwhReap = 0;
+            let totalLeituras = 0;
+            const dataFormatada = data.split('-').reverse().join('/');
+
+            horas.forEach(h => {
+                const d = dadosAcumulados[h];
+                if (d.reaproveitamento_potencia !== undefined || d.reaproveitamento_tensao !== undefined) {
+                    totalLeituras++;
+                    kwhReap += (Number(d.reaproveitamento_potencia) || 0) / 60;
+
+                    htmlEnergia += `<tr>
+                        <td>${dataFormatada}</td>
+                        <td>${h}</td>
+                        <td>${formatarBR(d.reaproveitamento_tensao)}</td>
+                        <td>${formatarBR(d.reaproveitamento_potencia)}</td>
+                    </tr>`;
+                }
+            });
+
+            const kwhReapComPerda = kwhReap * FATOR_PERDA_TRAFO;
+            const horasPassadas = (totalLeituras / 60) || 1;
+
+            document.getElementById('rt-kwh-reaproveitamento').innerText = formatarBR(kwhReapComPerda, 1);
+            document.getElementById('rt-media-reaproveitamento').innerText = formatarBR(kwhReapComPerda / horasPassadas, 1);
+            document.getElementById('rt-custo-reaproveitamento').innerText = formatarBR(kwhReapComPerda * TARIFA_KWH, 2);
+
+            document.getElementById('tbody-energia').innerHTML = htmlEnergia || `<tr><td colspan="4" style="text-align: center; color: var(--text-light); padding: 20px;">Nenhum registro encontrado para esta data.</td></tr>`;
+        }
+
+        function prepararDadosJanela(horas, dadosArray) {
+            if (janelaTempoAtual !== 'tudo' && horas.length > janelaTempoAtual) {
+                return {
+                    labels: horas.slice(horas.length - janelaTempoAtual),
+                    data: dadosArray.slice(dadosArray.length - janelaTempoAtual)
+                };
+            }
+            return { labels: horas, data: dadosArray };
+        }
+
+        function desenharGraficos() {
+            const horas = Object.keys(dadosAcumulados).sort();
+            const variavel = document.getElementById('filtroVariavel').value;
+            const isPotencia = variavel === 'potencia';
+
+            if (graficoEnergiaObj) graficoEnergiaObj.destroy();
+
+            const rawData = horas.map(h => dadosAcumulados[h]?.[`reaproveitamento_${variavel}`] ?? null);
+            const res = prepararDadosJanela(horas, rawData);
+
+            graficoEnergiaObj = new Chart(document.getElementById('graficoEnergia').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: res.labels,
+                    datasets: [{
+                        label: isPotencia ? 'Potência (kW)' : 'Tensão (V)',
+                        data: res.data,
+                        borderColor: isPotencia ? '#ef4444' : '#3b82f6',
+                        backgroundColor: isPotencia ? 'rgba(239, 68, 68, 0.1)' : 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    spanGaps: true
+                }
+            });
+        }
+
+        function abrirModalExportacao(formato) {
+            formatoExportacaoAtual = formato;
+            const dataBuscaAtual = document.getElementById('dataBusca').value;
+
+            document.getElementById('exportDataInicio').value = dataBuscaAtual;
+            document.getElementById('exportDataFim').value = dataBuscaAtual;
+
+            const btnConfirmar = document.getElementById('btnConfirmarExportacao');
+            const modalTitulo = document.getElementById('modalTituloExportacao');
+
+            if (formato === 'excel') {
+                modalTitulo.innerHTML = '📊 Exportar Planilha Excel (.xlsx)';
+                btnConfirmar.style.background = '#10b981';
+                btnConfirmar.innerHTML = '📥 Baixar Planilha';
+            } else {
+                modalTitulo.innerHTML = '📄 Exportar Relatório PDF (.pdf)';
+                btnConfirmar.style.background = '#ef4444';
+                btnConfirmar.innerHTML = '📥 Baixar PDF';
+            }
+
+            document.getElementById('modalSubtituloSetor').innerHTML = `Relatório: <strong>Energia - Reaproveitamento Animal</strong>`;
+            document.getElementById('statusExportacao').style.display = 'none';
+            document.getElementById('modalExportacao').classList.add('active');
+        }
+
+        function fecharModalExportacao() { document.getElementById('modalExportacao').classList.remove('active'); }
+
+        function definirAtalhoPeriodo(diasAtras) {
+            const fim = new Date();
+            const inicio = new Date();
+            inicio.setDate(fim.getDate() - diasAtras);
+            document.getElementById('exportDataInicio').value = inicio.toISOString().split('T')[0];
+            document.getElementById('exportDataFim').value = fim.toISOString().split('T')[0];
+        }
+
+        function definirAtalhoMesAtual() {
+            const hoje = new Date();
+            const primeiroDia = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+            document.getElementById('exportDataInicio').value = primeiroDia.toISOString().split('T')[0];
+            document.getElementById('exportDataFim').value = hoje.toISOString().split('T')[0];
+        }
+
+        function gerarListaDatas(dataInicioStr, dataFimStr) {
+            const datas = [];
+            let atual = new Date(dataInicioStr + 'T12:00:00');
+            const fim = new Date(dataFimStr + 'T12:00:00');
+            while (atual <= fim) {
+                datas.push(atual.toISOString().split('T')[0]);
+                atual.setDate(atual.getDate() + 1);
+            }
+            return datas;
+        }
+
+        function numOuVazio(val, casas = 1) {
+            if (val === undefined || val === null || val === '--' || isNaN(Number(val))) return null;
+            return Number(Number(val).toFixed(casas));
+        }
+
+        async function processarExportacaoPeriodo() {
+            const dataInicio = document.getElementById('exportDataInicio').value;
+            const dataFim = document.getElementById('exportDataFim').value;
+
+            if (!dataInicio || !dataFim) return alert('Selecione a Data Inicial e Final.');
+            if (dataInicio > dataFim) return alert('Data inicial maior que a final.');
+
+            const listaDatas = gerarListaDatas(dataInicio, dataFim);
+            const statusBox = document.getElementById('statusExportacao');
+            const btnConfirmar = document.getElementById('btnConfirmarExportacao');
+            statusBox.style.display = 'block';
+            btnConfirmar.disabled = true;
+
+            try {
+                const cabecalhos = ['Data', 'Hora', 'Reaproveitamento Tensão (V)', 'Reaproveitamento Potência (kW)'];
+                const linhasDados = [];
+                let kwhTotalPeriodo = 0;
+
+                for (let i = 0; i < listaDatas.length; i++) {
+                    const dt = listaDatas[i];
+                    statusBox.innerText = `⏳ Puxando histórico de ${dt.split('-').reverse().join('/')} (${i + 1}/${listaDatas.length})...`;
+                    const res = await fetch(`${FIREBASE_URL}/historico/${dt}.json?auth=${FIREBASE_SECRET}`);
+                    const dadosDia = await res.json();
+                    if (!dadosDia) continue;
+
+                    const dataBR = dt.split('-').reverse().join('/');
+                    Object.keys(dadosDia).sort().forEach(h => {
+                        const d = dadosDia[h];
+                        if (d.reaproveitamento_potencia !== undefined || d.reaproveitamento_tensao !== undefined) {
+                            kwhTotalPeriodo += ((Number(d.reaproveitamento_potencia) || 0) / 60) * FATOR_PERDA_TRAFO;
+                            linhasDados.push([
+                                dataBR,
+                                h,
+                                numOuVazio(d.reaproveitamento_tensao),
+                                numOuVazio(d.reaproveitamento_potencia)
+                            ]);
+                        }
+                    });
+                }
+
+                if (linhasDados.length === 0) {
+                    statusBox.style.display = 'none';
+                    btnConfirmar.disabled = false;
+                    return alert('Nenhum dado encontrado para o período selecionado.');
+                }
+
+                const linhaResumo = [
+                    'TOTAL PERÍODO',
+                    `${linhasDados.length} leituras`,
+                    `Consumo: ${formatarBR(kwhTotalPeriodo, 1)} kWh`,
+                    `Custo: R$ ${formatarBR(kwhTotalPeriodo * TARIFA_KWH, 2)}`
+                ];
+
+                const tituloRelatorio = 'Energia - Reaproveitamento Animal';
+                const periodoTexto = `${dataInicio.split('-').reverse().join('/')} a ${dataFim.split('-').reverse().join('/')}`;
+                const nomeArquivo = `Energia_Reaproveitamento_Animal_(${dataInicio}_a_${dataFim})`;
+
+                if (formatoExportacaoAtual === 'excel') {
+                    const matriz = [[`SUPERVISÓRIO - ${tituloRelatorio}`], [`Período: ${periodoTexto}`], [], cabecalhos, linhaResumo, ...linhasDados];
+                    const ws = XLSX.utils.aoa_to_sheet(matriz);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, 'Reaproveitamento');
+                    XLSX.writeFile(wb, `${nomeArquivo}.xlsx`);
+                } else {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF('p', 'pt', 'a4');
+                    doc.text(`Relatório: ${tituloRelatorio} (${periodoTexto})`, 30, 30);
+                    doc.autoTable({ head: [cabecalhos], body: [linhaResumo, ...linhasDados], startY: 50, styles: { fontSize: 8 } });
+                    doc.save(`${nomeArquivo}.pdf`);
+                }
+
+                fecharModalExportacao();
+            } catch (erro) {
+                console.error(erro);
+                alert('Erro ao processar exportação.');
+            } finally {
+                statusBox.style.display = 'none';
+                btnConfirmar.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

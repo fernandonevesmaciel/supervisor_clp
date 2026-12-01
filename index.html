@@ -1066,6 +1066,22 @@
                 <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-sala">--</span></div></div>
             </div>
 
+            <h2 class="section-title">Reaproveitamento Animal</h2>
+            <div class="cards-grid">
+                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-reaproveitamento">--</span> kW</div></div>
+                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-reaproveitamento">--</span> kWh</div></div>
+                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-reaproveitamento">--</span> kWh/h</div></div>
+                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-reaproveitamento">--</span></div></div>
+            </div>
+
+            <h2 class="section-title">Administrativo</h2>
+            <div class="cards-grid">
+                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-administrativo">--</span> kW</div></div>
+                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-administrativo">--</span> kWh</div></div>
+                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-administrativo">--</span> kWh/h</div></div>
+                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-administrativo">--</span></div></div>
+            </div>
+
             <div class="charts-container">
                 <div class="chart-header">
                     <h3>Histórico de Tensão e Potência</h3>
@@ -1075,6 +1091,8 @@
                             <option value="ccm2">CCM2 (Abatedouro)</option>
                             <option value="qgbt1">QGBT1 (Sala de Máquinas)</option>
                             <option value="qgbt2">QGBT2 (Sala de Máquinas)</option>
+                            <option value="reaproveitamento">Reaproveitamento Animal</option>
+                            <option value="administrativo">Administrativo</option>
                         </select>
                         <div class="chart-range-btns">
                             <button class="btn-range active" id="btn-janela-2h-energia" onclick="mudarJanelaTempo('energia', 120)">🔍 Últimas 2h</button>
@@ -1094,6 +1112,8 @@
                                 <th>Data</th><th>Hora</th><th>CCM1 Tensão (V)</th><th>CCM1 Potência (kW)</th>
                                 <th>CCM2 Tensão (V)</th><th>CCM2 Potência (kW)</th><th>QGBT1 Tensão (V)</th>
                                 <th>QGBT1 Potência (kW)</th><th>QGBT2 Tensão (V)</th><th>QGBT2 Potência (kW)</th>
+                                <th>Reaprov. Tensão (V)</th><th>Reaprov. Potência (kW)</th>
+                                <th>Adm. Tensão (V)</th><th>Adm. Potência (kW)</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-energia"></tbody>
@@ -1657,10 +1677,18 @@
 
                     let potAbatedouro = (dados.ccm1_potencia || 0) + (dados.ccm2_potencia || 0);
                     let potSala = (dados.qgbt1_potencia || 0) + (dados.qgbt2_potencia || 0);
-                    let potTotalBaixa = potAbatedouro + potSala;
+                    let potReaproveitamento = dados.reaproveitamento_potencia || 0;
+                    let potAdministrativo = dados.administrativo_potencia || 0;
+
+                    let potTotalBaixa = potAbatedouro + potSala + potReaproveitamento + potAdministrativo;
                     let potTotalAlta = potTotalBaixa * FATOR_PERDA_TRAFO;
+
                     atualizarCardNumerico('rt-pot-abatedouro', potAbatedouro, 1);
                     atualizarCardNumerico('rt-pot-sala', potSala, 1);
+                    atualizarCardNumerico('rt-pot-reaproveitamento', potReaproveitamento, 1);
+                    atualizarCardNumerico('rt-tensao-reaproveitamento', dados.reaproveitamento_tensao || 0, 1);
+                    atualizarCardNumerico('rt-pot-administrativo', potAdministrativo, 1);
+                    atualizarCardNumerico('rt-tensao-administrativo', dados.administrativo_tensao || 0, 1);
                     atualizarCardNumerico('rt-pot-total', potTotalAlta, 1);
 
                     atualizarCardNumerico('rt-total-agua-pre-chiller', dados.agua_total_pre_chiller);
@@ -1700,7 +1728,11 @@
                 }
 
                 if (dadosAcum) {
-                    let kwhTotalMesHV = ((dadosAcum.abatedouro || 0) + (dadosAcum.sala || 0)) * FATOR_PERDA_TRAFO;
+                    let somaAcumulados = (dadosAcum.abatedouro || 0) +
+                        (dadosAcum.sala || 0) +
+                        (dadosAcum.reaproveitamento || 0) +
+                        (dadosAcum.administrativo || 0);
+                    let kwhTotalMesHV = somaAcumulados * FATOR_PERDA_TRAFO;
                     atualizarCardNumerico('rt-mensal-total', kwhTotalMesHV, 1);
                     atualizarCardNumerico('rt-custo-mensal-total', kwhTotalMesHV * TARIFA_KWH, 2);
                 }
@@ -1747,7 +1779,8 @@
         function preencherTabelas(data) {
             const horas = Object.keys(dadosAcumulados).sort((a, b) => b.localeCompare(a));
             let htmlTemp = '', htmlEnergia = '', htmlAgua = '', htmlUtilidades = '';
-            let kwhAbatedouro = 0, kwhSala = 0, totalLeituras = horas.length;
+            let kwhAbatedouro = 0, kwhSala = 0, kwhReaproveitamento = 0, kwhAdministrativo = 0;
+            let totalLeituras = horas.length;
             const dataFormatada = data.split('-').reverse().join('/');
 
             let totaisAgua = {
@@ -1762,6 +1795,8 @@
                 const d = dadosAcumulados[h];
                 kwhAbatedouro += ((d.ccm1_potencia || 0) + (d.ccm2_potencia || 0)) / 60;
                 kwhSala += ((d.qgbt1_potencia || 0) + (d.qgbt2_potencia || 0)) / 60;
+                kwhReaproveitamento += (d.reaproveitamento_potencia || 0) / 60;
+                kwhAdministrativo += (d.administrativo_potencia || 0) / 60;
 
                 htmlTemp += `<tr>
                     <td>${dataFormatada}</td><td>${h}</td>
@@ -1788,6 +1823,8 @@
                     <td>${formatarBR(d.ccm2_tensao)}</td><td>${formatarBR(d.ccm2_potencia)}</td>
                     <td>${formatarBR(d.qgbt1_tensao)}</td><td>${formatarBR(d.qgbt1_potencia)}</td>
                     <td>${formatarBR(d.qgbt2_tensao)}</td><td>${formatarBR(d.qgbt2_potencia)}</td>
+                    <td>${formatarBR(d.reaproveitamento_tensao)}</td><td>${formatarBR(d.reaproveitamento_potencia)}</td>
+                    <td>${formatarBR(d.administrativo_tensao)}</td><td>${formatarBR(d.administrativo_potencia)}</td>
                 </tr>`;
 
                 if (d.agua_pre_chiller !== undefined || d.agua_chiller1 !== undefined) {
@@ -1871,7 +1908,7 @@
                 document.getElementById('rt-total-agua-geral-soma').innerText = '--';
             }
 
-            let kwhTotalAlta = (kwhAbatedouro + kwhSala) * FATOR_PERDA_TRAFO;
+            let kwhTotalAlta = (kwhAbatedouro + kwhSala + kwhReaproveitamento + kwhAdministrativo) * FATOR_PERDA_TRAFO;
             let horasPassadas = (totalLeituras / 60) || 1;
 
             document.getElementById('rt-kwh-total').innerText = formatarBR(kwhTotalAlta, 1);
@@ -1885,6 +1922,14 @@
             document.getElementById('rt-kwh-sala').innerText = formatarBR(kwhSala, 1);
             document.getElementById('rt-media-sala').innerText = formatarBR(kwhSala / horasPassadas, 1);
             document.getElementById('rt-custo-sala').innerText = formatarBR(kwhSala * TARIFA_KWH, 2);
+
+            document.getElementById('rt-kwh-reaproveitamento').innerText = formatarBR(kwhReaproveitamento, 1);
+            document.getElementById('rt-media-reaproveitamento').innerText = formatarBR(kwhReaproveitamento / horasPassadas, 1);
+            document.getElementById('rt-custo-reaproveitamento').innerText = formatarBR(kwhReaproveitamento * TARIFA_KWH, 2);
+
+            document.getElementById('rt-kwh-administrativo').innerText = formatarBR(kwhAdministrativo, 1);
+            document.getElementById('rt-media-administrativo').innerText = formatarBR(kwhAdministrativo / horasPassadas, 1);
+            document.getElementById('rt-custo-administrativo').innerText = formatarBR(kwhAdministrativo * TARIFA_KWH, 2);
 
             document.getElementById('tbody-temp').innerHTML = htmlTemp;
             document.getElementById('tbody-energia').innerHTML = htmlEnergia;
@@ -1915,7 +1960,6 @@
                 if (!ev || !ev.hora_parada) return;
                 const chave = ev.hora_parada.trim();
                 const existente = mapa.get(chave);
-                // Prioriza o registro que já possui hora_retorno preenchida
                 if (!existente || (!existente.hora_retorno && ev.hora_retorno)) {
                     mapa.set(chave, ev);
                 }
@@ -1956,7 +2000,7 @@
         async function buscarDadosNorea() {
             const data = document.getElementById('dataBusca').value;
             const dataFormatada = data.split('-').reverse().join('/');
-            const diaSemana = new Date(data + 'T12:00:00').getDay(); // 0 = Domingo
+            const diaSemana = new Date(data + 'T12:00:00').getDay();
 
             const elTempo = document.getElementById('norea-tempo-parado');
             const elUltima = document.getElementById('norea-ultima-parada');
@@ -1984,7 +2028,6 @@
                 listaEventosNoreaDia = consolidarEventosNorea(dadosNorea?.eventos);
                 const resumo = dadosNorea?.resumo || {};
 
-                // Calcula totais reais consolidados (evita duplicidade e corrige campos vazios)
                 const totalSegConsolidado = listaEventosNoreaDia.reduce((acc, ev) => acc + (Number(ev.duracao_seg) || 0), 0);
                 const qtdConsolidada = listaEventosNoreaDia.length;
                 const ultimoEvento = listaEventosNoreaDia[0] || null;
@@ -2359,7 +2402,7 @@
                     for (let i = 0; i < listaDatas.length; i++) {
                         const dt = listaDatas[i];
                         const diaSem = new Date(dt + 'T12:00:00').getDay();
-                        if (diaSem === 0) continue; // Ignora domingo
+                        if (diaSem === 0) continue;
                         statusBox.innerText = `⏳ Carregando Nórea ${dt.split('-').reverse().join('/')} (${i + 1}/${listaDatas.length})...`;
                         const res = await fetch(`${FIREBASE_URL}/norea/${dt}.json?auth=${FIREBASE_SECRET}`);
                         const dadosNorea = await res.json();
@@ -2445,12 +2488,28 @@
                     });
                 });
             } else if (viewAtiva === 'view-energia') {
-                cabecalhos = ['Data', 'Hora', 'CCM1 Tensão (V)', 'CCM1 Potência (kW)', 'CCM2 Tensão (V)', 'CCM2 Potência (kW)', 'QGBT1 Tensão (V)', 'QGBT1 Potência (kW)', 'QGBT2 Tensão (V)', 'QGBT2 Potência (kW)'];
+                cabecalhos = [
+                    'Data', 'Hora',
+                    'CCM1 Tensão (V)', 'CCM1 Potência (kW)',
+                    'CCM2 Tensão (V)', 'CCM2 Potência (kW)',
+                    'QGBT1 Tensão (V)', 'QGBT1 Potência (kW)',
+                    'QGBT2 Tensão (V)', 'QGBT2 Potência (kW)',
+                    'Reaprov. Tensão (V)', 'Reaprov. Potência (kW)',
+                    'Adm. Tensão (V)', 'Adm. Potência (kW)'
+                ];
                 datasOrdenadas.forEach(dt => {
                     const dataBR = dt.split('-').reverse().join('/');
                     Object.keys(mapaPorData[dt]).sort().forEach(h => {
                         const d = mapaPorData[dt][h];
-                        linhas.push([dataBR, h, numOuVazio(d.ccm1_tensao), numOuVazio(d.ccm1_potencia), numOuVazio(d.ccm2_tensao), numOuVazio(d.ccm2_potencia), numOuVazio(d.qgbt1_tensao), numOuVazio(d.qgbt1_potencia), numOuVazio(d.qgbt2_tensao), numOuVazio(d.qgbt2_potencia)]);
+                        linhas.push([
+                            dataBR, h,
+                            numOuVazio(d.ccm1_tensao), numOuVazio(d.ccm1_potencia),
+                            numOuVazio(d.ccm2_tensao), numOuVazio(d.ccm2_potencia),
+                            numOuVazio(d.qgbt1_tensao), numOuVazio(d.qgbt1_potencia),
+                            numOuVazio(d.qgbt2_tensao), numOuVazio(d.qgbt2_potencia),
+                            numOuVazio(d.reaproveitamento_tensao), numOuVazio(d.reaproveitamento_potencia),
+                            numOuVazio(d.administrativo_tensao), numOuVazio(d.administrativo_potencia)
+                        ]);
                     });
                 });
             } else if (viewAtiva === 'view-agua') {
@@ -2499,7 +2558,7 @@
                 const doc = new jsPDF('l', 'pt', 'a4');
                 doc.text(`Relatório: ${titulo} (${periodo})`, 30, 30);
                 const corpo = resumo ? [resumo, ...linhas] : linhas;
-                doc.autoTable({ head: [cabecalhos], body: corpo, startY: 50, styles: { fontSize: 7 } });
+                doc.autoTable({ head: [cabecalhos], body: corpo, startY: 50, styles: { fontSize: 6.5 } });
                 doc.save(`${nomeArquivo}.pdf`);
             }
         }
