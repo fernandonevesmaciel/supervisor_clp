@@ -2497,10 +2497,36 @@
                     'Reaprov. Tensão (V)', 'Reaprov. Potência (kW)',
                     'Adm. Tensão (V)', 'Adm. Potência (kW)'
                 ];
+
+                let kwhAbatedouroTotal = 0, kwhSalaTotal = 0, kwhReaprovTotal = 0, kwhAdmTotal = 0;
+                let totalMinutosGeral = 0;
+                const resumosPorDia = [];
+
                 datasOrdenadas.forEach(dt => {
                     const dataBR = dt.split('-').reverse().join('/');
+                    let kwhAbatDia = 0, kwhSalaDia = 0, kwhReapDia = 0, kwhAdmDia = 0;
+                    let minutosDia = 0;
+
                     Object.keys(mapaPorData[dt]).sort().forEach(h => {
                         const d = mapaPorData[dt][h];
+                        minutosDia++;
+                        totalMinutosGeral++;
+
+                        const pAbat = ((Number(d.ccm1_potencia) || 0) + (Number(d.ccm2_potencia) || 0)) / 60;
+                        const pSala = ((Number(d.qgbt1_potencia) || 0) + (Number(d.qgbt2_potencia) || 0)) / 60;
+                        const pReap = (Number(d.reaproveitamento_potencia) || 0) / 60;
+                        const pAdm = (Number(d.administrativo_potencia) || 0) / 60;
+
+                        kwhAbatDia += pAbat;
+                        kwhSalaDia += pSala;
+                        kwhReapDia += pReap;
+                        kwhAdmDia += pAdm;
+
+                        kwhAbatedouroTotal += pAbat;
+                        kwhSalaTotal += pSala;
+                        kwhReaprovTotal += pReap;
+                        kwhAdmTotal += pAdm;
+
                         linhas.push([
                             dataBR, h,
                             numOuVazio(d.ccm1_tensao), numOuVazio(d.ccm1_potencia),
@@ -2511,7 +2537,86 @@
                             numOuVazio(d.administrativo_tensao), numOuVazio(d.administrativo_potencia)
                         ]);
                     });
+
+                    const horasDia = (minutosDia / 60) || 1;
+                    const kwhTotalDiaAlta = (kwhAbatDia + kwhSalaDia + kwhReapDia + kwhAdmDia) * FATOR_PERDA_TRAFO;
+
+                    resumosPorDia.push({
+                        data: dataBR,
+                        setores: [
+                            {
+                                nome: 'RESUMO GERAL (FÁBRICA)',
+                                consumo: `${formatarBR(kwhTotalDiaAlta, 1)} kWh`,
+                                media: `${formatarBR(kwhTotalDiaAlta / horasDia, 1)} kWh/h`,
+                                custo: `R$ ${formatarBR(kwhTotalDiaAlta * TARIFA_KWH, 2)}`
+                            },
+                            {
+                                nome: 'ABATEDOURO',
+                                consumo: `${formatarBR(kwhAbatDia, 1)} kWh`,
+                                media: `${formatarBR(kwhAbatDia / horasDia, 1)} kWh/h`,
+                                custo: `R$ ${formatarBR(kwhAbatDia * TARIFA_KWH, 2)}`
+                            },
+                            {
+                                nome: 'SALA DE MÁQUINAS',
+                                consumo: `${formatarBR(kwhSalaDia, 1)} kWh`,
+                                media: `${formatarBR(kwhSalaDia / horasDia, 1)} kWh/h`,
+                                custo: `R$ ${formatarBR(kwhSalaDia * TARIFA_KWH, 2)}`
+                            },
+                            {
+                                nome: 'RECICLAGEM ANIMAL',
+                                consumo: `${formatarBR(kwhReapDia, 1)} kWh`,
+                                media: `${formatarBR(kwhReapDia / horasDia, 1)} kWh/h`,
+                                custo: `R$ ${formatarBR(kwhReapDia * TARIFA_KWH, 2)}`
+                            },
+                            {
+                                nome: 'ADMINISTRATIVO',
+                                consumo: `${formatarBR(kwhAdmDia, 1)} kWh`,
+                                media: `${formatarBR(kwhAdmDia / horasDia, 1)} kWh/h`,
+                                custo: `R$ ${formatarBR(kwhAdmDia * TARIFA_KWH, 2)}`
+                            }
+                        ]
+                    });
                 });
+
+                const horasGerais = (totalMinutosGeral / 60) || 1;
+                const kwhTotalGeralAlta = (kwhAbatedouroTotal + kwhSalaTotal + kwhReaprovTotal + kwhAdmTotal) * FATOR_PERDA_TRAFO;
+
+                resumo = {
+                    tipo: 'energia_cards_diario',
+                    geralPeriodo: [
+                        {
+                            nome: 'RESUMO GERAL (FÁBRICA)',
+                            consumo: `${formatarBR(kwhTotalGeralAlta, 1)} kWh`,
+                            media: `${formatarBR(kwhTotalGeralAlta / horasGerais, 1)} kWh/h`,
+                            custo: `R$ ${formatarBR(kwhTotalGeralAlta * TARIFA_KWH, 2)}`
+                        },
+                        {
+                            nome: 'ABATEDOURO',
+                            consumo: `${formatarBR(kwhAbatedouroTotal, 1)} kWh`,
+                            media: `${formatarBR(kwhAbatedouroTotal / horasGerais, 1)} kWh/h`,
+                            custo: `R$ ${formatarBR(kwhAbatedouroTotal * TARIFA_KWH, 2)}`
+                        },
+                        {
+                            nome: 'SALA DE MÁQUINAS',
+                            consumo: `${formatarBR(kwhSalaTotal, 1)} kWh`,
+                            media: `${formatarBR(kwhSalaTotal / horasGerais, 1)} kWh/h`,
+                            custo: `R$ ${formatarBR(kwhSalaTotal * TARIFA_KWH, 2)}`
+                        },
+                        {
+                            nome: 'RECICLAGEM ANIMAL',
+                            consumo: `${formatarBR(kwhReaprovTotal, 1)} kWh`,
+                            media: `${formatarBR(kwhReaprovTotal / horasGerais, 1)} kWh/h`,
+                            custo: `R$ ${formatarBR(kwhReaprovTotal * TARIFA_KWH, 2)}`
+                        },
+                        {
+                            nome: 'ADMINISTRATIVO',
+                            consumo: `${formatarBR(kwhAdmTotal, 1)} kWh`,
+                            media: `${formatarBR(kwhAdmTotal / horasGerais, 1)} kWh/h`,
+                            custo: `R$ ${formatarBR(kwhAdmTotal * TARIFA_KWH, 2)}`
+                        }
+                    ],
+                    porDia: resumosPorDia
+                };
             } else if (viewAtiva === 'view-agua') {
                 cabecalhos = ['Data', 'Hora', 'Total Setores (m³)', 'Pré-Chiller (m³)', 'Chil. 1 (m³)', 'Chil. 2 (m³)', 'Condicionais (m³)', 'Coração (m³)', 'Fígado (m³)', 'Moela (m³)', 'Cabeça (m³)', 'Pé 1 (m³)', 'Pé 2 (m³)', 'Chuveiro (m³)', 'Tanq. Escalda (m³)', 'Tanques Água (m³)', 'Ger. Adut. Abt (m³)', 'Ger. Abate (m³)', 'Escaldador Patas (m³)', 'Saída Depenadeira (m³)', 'Trocador Placas (m³)', 'Cozinha (m³)', 'Adm (m³)'];
                 let acumulados = new Array(21).fill(0);
@@ -2545,20 +2650,129 @@
         }
 
         function gerenciarExportacaoGenerica(ext, titulo, periodo, cabecalhos, linhas, resumo, nomeArquivo) {
+            const isResumoEnergiaDiario = resumo && !Array.isArray(resumo) && resumo.tipo === 'energia_cards_diario';
+
             if (ext === 'excel') {
-                const matriz = [[`SUPERVISÓRIO - ${titulo}`], [`Período: ${periodo}`], [], cabecalhos];
-                if (resumo) matriz.push(resumo);
+                const matriz = [[`SUPERVISÓRIO - ${titulo}`], [`Período: ${periodo}`], []];
+
+                if (isResumoEnergiaDiario) {
+                    if (resumo.porDia.length > 1) {
+                        matriz.push([`ACUMULADO TOTAL DO PERÍODO (${periodo})`]);
+                        matriz.push(['Setor', 'Consumo Total (kWh)', 'Média por Hora (kWh/h)', 'Custo Total (R$)']);
+                        resumo.geralPeriodo.forEach(s => {
+                            matriz.push([s.nome, s.consumo, s.media, s.custo]);
+                        });
+                        matriz.push([]);
+                    }
+
+                    resumo.porDia.forEach(diaObj => {
+                        matriz.push([`RESUMO DO DIA: ${diaObj.data}`]);
+                        matriz.push(['Setor', 'Consumo no Dia (kWh)', 'Média por Hora (kWh/h)', 'Custo do Dia (R$)']);
+                        diaObj.setores.forEach(s => {
+                            matriz.push([s.nome, s.consumo, s.media, s.custo]);
+                        });
+                        matriz.push([]);
+                    });
+                }
+
+                matriz.push(cabecalhos);
+                if (resumo && Array.isArray(resumo)) matriz.push(resumo);
                 linhas.forEach(l => matriz.push(l));
+
                 const ws = XLSX.utils.aoa_to_sheet(matriz);
+                ws['!cols'] = cabecalhos.map((_, idx) => ({ wch: idx === 0 ? 30 : 18 }));
+
                 const wb = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(wb, ws, "Relatório");
                 XLSX.writeFile(wb, `${nomeArquivo}.xlsx`);
             } else {
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF('l', 'pt', 'a4');
-                doc.text(`Relatório: ${titulo} (${periodo})`, 30, 30);
-                const corpo = resumo ? [resumo, ...linhas] : linhas;
-                doc.autoTable({ head: [cabecalhos], body: corpo, startY: 50, styles: { fontSize: 6.5 } });
+
+                doc.setFontSize(14);
+                doc.setTextColor(30, 41, 59);
+                doc.text(`Relatório: ${titulo}`, 30, 30);
+
+                doc.setFontSize(10);
+                doc.setTextColor(100, 116, 139);
+                doc.text(`Período: ${periodo}  |  Tarifa Base: R$ ${formatarBR(TARIFA_KWH, 2)}/kWh`, 30, 46);
+
+                let startY = 60;
+
+                if (isResumoEnergiaDiario) {
+                    if (resumo.porDia.length > 1) {
+                        doc.setFontSize(10);
+                        doc.setTextColor(15, 23, 42);
+                        doc.text(`TOTAL ACUMULADO DO PERÍODO (${periodo})`, 30, startY);
+                        startY += 6;
+
+                        doc.autoTable({
+                            head: [['Setor', 'Consumo Acumulado', 'Média Geral', 'Custo Acumulado']],
+                            body: resumo.geralPeriodo.map(s => [s.nome, s.consumo, s.media, s.custo]),
+                            startY: startY,
+                            theme: 'grid',
+                            headStyles: { fillColor: [15, 23, 42], textColor: 255, fontSize: 8.5, halign: 'center' },
+                            bodyStyles: { fontSize: 8.5, halign: 'center' },
+                            columnStyles: {
+                                0: { halign: 'left', fontStyle: 'bold' },
+                                1: { textColor: [5, 150, 105], fontStyle: 'bold' },
+                                2: { textColor: [37, 99, 235], fontStyle: 'bold' },
+                                3: { textColor: [220, 38, 38], fontStyle: 'bold' }
+                            },
+                            didParseCell: function (data) {
+                                if (data.section === 'body' && data.row.index === 0) {
+                                    data.cell.styles.fillColor = [241, 245, 249];
+                                }
+                            }
+                        });
+                        startY = doc.lastAutoTable.finalY + 14;
+                    }
+
+                    resumo.porDia.forEach(diaObj => {
+                        if (startY > 480) {
+                            doc.addPage();
+                            startY = 35;
+                        }
+
+                        doc.setFontSize(10);
+                        doc.setTextColor(30, 41, 59);
+                        doc.text(`RESUMO DO DIA: ${diaObj.data}`, 30, startY);
+                        startY += 6;
+
+                        doc.autoTable({
+                            head: [['Setor', 'Consumo no Dia', 'Média por Hora', 'Custo do Dia']],
+                            body: diaObj.setores.map(s => [s.nome, s.consumo, s.media, s.custo]),
+                            startY: startY,
+                            theme: 'grid',
+                            headStyles: { fillColor: [30, 41, 59], textColor: 255, fontSize: 8, halign: 'center' },
+                            bodyStyles: { fontSize: 8, halign: 'center', cellPadding: 3 },
+                            columnStyles: {
+                                0: { halign: 'left', fontStyle: 'bold' },
+                                1: { textColor: [5, 150, 105], fontStyle: 'bold' },
+                                2: { textColor: [37, 99, 235], fontStyle: 'bold' },
+                                3: { textColor: [220, 38, 38], fontStyle: 'bold' }
+                            },
+                            didParseCell: function (data) {
+                                if (data.section === 'body' && data.row.index === 0) {
+                                    data.cell.styles.fillColor = [241, 245, 249];
+                                }
+                            }
+                        });
+                        startY = doc.lastAutoTable.finalY + 12;
+                    });
+
+                    startY += 4;
+                }
+
+                const corpo = (resumo && Array.isArray(resumo)) ? [resumo, ...linhas] : linhas;
+                doc.autoTable({
+                    head: [cabecalhos],
+                    body: corpo,
+                    startY: startY,
+                    styles: { fontSize: 6.5, halign: 'center' },
+                    headStyles: { fillColor: [51, 65, 85] }
+                });
+
                 doc.save(`${nomeArquivo}.pdf`);
             }
         }
