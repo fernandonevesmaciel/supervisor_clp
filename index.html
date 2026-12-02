@@ -288,7 +288,7 @@
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid #e2e8f0;
             box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
-            margin-bottom: 28px;
+            margin-bottom: 20px;
             transition: all 0.4s ease;
             flex-wrap: wrap;
             gap: 18px;
@@ -390,6 +390,148 @@
         .mode-chip.active-copel .dot { background: #10b981; }
         .mode-chip.active-gerador { background: #ffffff; color: #d97706; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
         .mode-chip.active-gerador .dot { background: #f59e0b; }
+
+        /* --- BARRA DE CONFIGURAÇÃO DE TARIFA KWH --- */
+        .tarifa-config-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid #3b82f6;
+            border-radius: 12px;
+            padding: 16px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tarifa-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tarifa-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .tarifa-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .tarifa-text span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .tarifa-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tarifa-input-group {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0 12px;
+            height: 40px;
+            transition: all 0.2s;
+        }
+
+        .tarifa-input-group.unlocked {
+            background: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .tarifa-prefix {
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+            margin-right: 6px;
+        }
+
+        .tarifa-input {
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            width: 95px;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tarifa-input:disabled {
+            color: #475569;
+            cursor: not-allowed;
+        }
+
+        .tarifa-suffix {
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-left: 4px;
+        }
+
+        .btn-tarifa {
+            height: 40px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-tarifa-unlock {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .btn-tarifa-unlock:hover {
+            background: #334155;
+        }
+
+        .btn-tarifa-save {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .btn-tarifa-save:hover {
+            background: #059669;
+        }
+
+        .btn-tarifa-cancel {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-tarifa-cancel:hover {
+            background: #cbd5e1;
+        }
 
         /* --- ESTILOS PROFISSIONAIS EXCLUSIVOS DA ABA NÓREA --- */
         .norea-kpi-grid {
@@ -704,7 +846,7 @@
         }
         .footer strong { color: #ffffff; }
 
-        /* MODAL EXPORTAÇÃO */
+        /* MODAIS */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -736,6 +878,31 @@
         .modal-footer { padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
         .btn-cancelar { padding: 9px 16px; background: #e2e8f0; color: #475569; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
         .btn-confirmar-export { padding: 9px 20px; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+        .senha-input-box {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-align: center;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .senha-input-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .senha-erro-msg {
+            display: none;
+            color: #dc2626;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+            text-align: center;
+        }
 
         /* RESPONSIVIDADE / MEDIA QUERIES PARA CELULAR */
         @media (max-width: 768px) {
@@ -801,6 +968,16 @@
             .export-group {
                 flex-direction: column;
                 width: 100%;
+            }
+            .tarifa-config-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .tarifa-controls {
+                width: 100%;
+            }
+            .tarifa-input-group {
+                flex: 1;
             }
             .cards-grid, .norea-kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -1037,6 +1214,27 @@
                 <div class="power-modes-switch">
                     <div class="mode-chip" id="chip-copel"><span class="dot"></span><span>Rede Copel</span></div>
                     <div class="mode-chip" id="chip-gerador"><span class="dot"></span><span>Rede Geradores</span></div>
+                </div>
+            </div>
+
+            <!-- CONFIGURAÇÃO DA TARIFA KWH (PROTEGIDA POR SENHA) -->
+            <div class="tarifa-config-bar">
+                <div class="tarifa-info">
+                    <div class="tarifa-icon">💲</div>
+                    <div class="tarifa-text">
+                        <h4>Tarifa Energia Copel (R$ / kWh)</h4>
+                        <span id="status-tarifa-texto">🔒 Bloqueado para alteração • Requer senha de acesso</span>
+                    </div>
+                </div>
+                <div class="tarifa-controls">
+                    <div class="tarifa-input-group" id="tarifa-input-wrapper">
+                        <span class="tarifa-prefix">R$</span>
+                        <input type="number" step="0.0001" min="0" id="inputTarifaKwh" class="tarifa-input" value="0.5000" disabled>
+                        <span class="tarifa-suffix">/ kWh</span>
+                    </div>
+                    <button type="button" class="btn-tarifa btn-tarifa-unlock" id="btnDesbloquearTarifa" onclick="abrirModalSenhaTarifa()">🔒 Alterar</button>
+                    <button type="button" class="btn-tarifa btn-tarifa-save" id="btnSalvarTarifa" style="display: none;" onclick="salvarNovaTarifaKwh()">✅ Salvar</button>
+                    <button type="button" class="btn-tarifa btn-tarifa-cancel" id="btnCancelarTarifa" style="display: none;" onclick="cancelarEdicaoTarifa()">✖ Cancelar</button>
                 </div>
             </div>
 
@@ -1429,6 +1627,27 @@
 
     </div>
 
+    <!-- MODAL DE SENHA PARA ALTERAR TARIFA KWH -->
+    <div class="modal-overlay" id="modalSenhaTarifa">
+        <div class="modal-box" style="max-width: 380px;">
+            <div class="modal-header">
+                <h3>🔐 Autenticação Necessária</h3>
+                <button class="modal-close" onclick="fecharModalSenhaTarifa()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-aba">
+                    Digite a senha de autorização para alterar o valor do <strong>kWh Copel</strong>.
+                </div>
+                <input type="password" id="inputSenhaTarifa" class="senha-input-box" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') validarSenhaTarifa()">
+                <div class="senha-erro-msg" id="msgErroSenhaTarifa">❌ Senha incorreta! Acesso negado.</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancelar" onclick="fecharModalSenhaTarifa()">Cancelar</button>
+                <button class="btn-confirmar-export" style="background: var(--primary);" onclick="validarSenhaTarifa()">🔓 Desbloquear</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DE EXPORTAÇÃO POR PERÍODO -->
     <div class="modal-overlay" id="modalExportacao">
         <div class="modal-box">
@@ -1468,8 +1687,11 @@
     <script>
         const FIREBASE_URL = 'https://planta-supervisorio-default-rtdb.firebaseio.com';
         const FIREBASE_SECRET = 'CR79C5ymIpFJyFnNeLXDkMrBDMkrKYP7afhQ0LUF';
-        const TARIFA_KWH = 0.50;
+        const SENHA_TARIFA_CORRETA = '2599';
         const FATOR_PERDA_TRAFO = 1.02;
+
+        let TARIFA_KWH = Number(localStorage.getItem('supervisorio_tarifa_kwh')) || 0.50;
+        let tarifaDesbloqueada = false;
 
         let formatoExportacaoAtual = 'excel';
         let janelasTempo = { temp: 120, energia: 120, agua: 120, agua_mom: 120, utilidades: 120 };
@@ -1479,9 +1701,12 @@
         let listaEventosNoreaDia = [];
         let filtroStatusNoreaAtual = 'todos';
 
-        window.onload = () => {
+        window.onload = async () => {
             atualizarRelogio();
             setInterval(atualizarRelogio, 1000);
+
+            document.getElementById('inputTarifaKwh').value = TARIFA_KWH.toFixed(4);
+            await carregarTarifaFirebase();
 
             const hoje = new Date().toISOString().split('T')[0];
             document.getElementById('dataBusca').value = hoje;
@@ -1498,6 +1723,109 @@
                 }
             }, 30000);
         };
+
+        // --- CONTROLE DA TARIFA KWH COM SENHA ---
+        async function carregarTarifaFirebase() {
+            try {
+                const res = await fetch(`${FIREBASE_URL}/configuracoes/tarifa_kwh.json?auth=${FIREBASE_SECRET}`);
+                const val = await res.json();
+                if (val !== null && !isNaN(Number(val)) && Number(val) > 0) {
+                    TARIFA_KWH = Number(val);
+                    localStorage.setItem('supervisorio_tarifa_kwh', TARIFA_KWH);
+                    if (!tarifaDesbloqueada) {
+                        document.getElementById('inputTarifaKwh').value = TARIFA_KWH.toFixed(4);
+                    }
+                }
+            } catch (e) {
+                console.error('Erro ao carregar tarifa do Firebase:', e);
+            }
+        }
+
+        function abrirModalSenhaTarifa() {
+            document.getElementById('inputSenhaTarifa').value = '';
+            document.getElementById('msgErroSenhaTarifa').style.display = 'none';
+            document.getElementById('modalSenhaTarifa').classList.add('active');
+            setTimeout(() => document.getElementById('inputSenhaTarifa').focus(), 100);
+        }
+
+        function fecharModalSenhaTarifa() {
+            document.getElementById('modalSenhaTarifa').classList.remove('active');
+        }
+
+        function validarSenhaTarifa() {
+            const senhaDigitada = document.getElementById('inputSenhaTarifa').value.trim();
+            if (senhaDigitada === SENHA_TARIFA_CORRETA) {
+                tarifaDesbloqueada = true;
+                fecharModalSenhaTarifa();
+
+                const input = document.getElementById('inputTarifaKwh');
+                const wrapper = document.getElementById('tarifa-input-wrapper');
+                input.disabled = false;
+                wrapper.classList.add('unlocked');
+                input.focus();
+                input.select();
+
+                document.getElementById('btnDesbloquearTarifa').style.display = 'none';
+                document.getElementById('btnSalvarTarifa').style.display = 'inline-flex';
+                document.getElementById('btnCancelarTarifa').style.display = 'inline-flex';
+                document.getElementById('status-tarifa-texto').innerText = '🔓 Edição liberada • Altere o valor e clique em Salvar';
+                document.getElementById('status-tarifa-texto').style.color = '#059669';
+            } else {
+                const msgErro = document.getElementById('msgErroSenhaTarifa');
+                msgErro.style.display = 'block';
+                const campoSenha = document.getElementById('inputSenhaTarifa');
+                campoSenha.value = '';
+                campoSenha.focus();
+            }
+        }
+
+        function cancelarEdicaoTarifa() {
+            tarifaDesbloqueada = false;
+            const input = document.getElementById('inputTarifaKwh');
+            const wrapper = document.getElementById('tarifa-input-wrapper');
+            input.value = TARIFA_KWH.toFixed(4);
+            input.disabled = true;
+            wrapper.classList.remove('unlocked');
+
+            document.getElementById('btnDesbloquearTarifa').style.display = 'inline-flex';
+            document.getElementById('btnSalvarTarifa').style.display = 'none';
+            document.getElementById('btnCancelarTarifa').style.display = 'none';
+            document.getElementById('status-tarifa-texto').innerText = '🔒 Bloqueado para alteração • Requer senha de acesso';
+            document.getElementById('status-tarifa-texto').style.color = '#64748b';
+        }
+
+        async function salvarNovaTarifaKwh() {
+            if (!tarifaDesbloqueada) return abrirModalSenhaTarifa();
+
+            const rawVal = document.getElementById('inputTarifaKwh').value.replace(',', '.');
+            const novoValor = Number(rawVal);
+
+            if (isNaN(novoValor) || novoValor <= 0) {
+                return alert('Informe um valor válido maior que zero para o kWh.');
+            }
+
+            TARIFA_KWH = novoValor;
+            localStorage.setItem('supervisorio_tarifa_kwh', TARIFA_KWH);
+
+            try {
+                await fetch(`${FIREBASE_URL}/configuracoes/tarifa_kwh.json?auth=${FIREBASE_SECRET}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(TARIFA_KWH)
+                });
+            } catch (e) {
+                console.error('Erro ao salvar tarifa no Firebase:', e);
+            }
+
+            cancelarEdicaoTarifa();
+
+            // Recalcula imediatamente todos os custos na tela
+            const dataAtual = document.getElementById('dataBusca').value;
+            if (Object.keys(dadosAcumulados).length > 0) {
+                preencherTabelas(dataAtual);
+            }
+            buscarTempoReal();
+        }
 
         function atualizarRelogio() {
             const agora = new Date();
@@ -2653,7 +2981,7 @@
             const isResumoEnergiaDiario = resumo && !Array.isArray(resumo) && resumo.tipo === 'energia_cards_diario';
 
             if (ext === 'excel') {
-                const matriz = [[`SUPERVISÓRIO - ${titulo}`], [`Período: ${periodo}`], []];
+                const matriz = [[`SUPERVISÓRIO - ${titulo}`], [`Período: ${periodo} | Tarifa: R$ ${formatarBR(TARIFA_KWH, 4)}/kWh`], []];
 
                 if (isResumoEnergiaDiario) {
                     if (resumo.porDia.length > 1) {
@@ -2695,7 +3023,7 @@
 
                 doc.setFontSize(10);
                 doc.setTextColor(100, 116, 139);
-                doc.text(`Período: ${periodo}  |  Tarifa Base: R$ ${formatarBR(TARIFA_KWH, 2)}/kWh`, 30, 46);
+                doc.text(`Período: ${periodo}  |  Tarifa Base: R$ ${formatarBR(TARIFA_KWH, 4)}/kWh`, 30, 46);
 
                 let startY = 60;
 
