@@ -188,8 +188,17 @@
         }
 
         @keyframes pulsoScada {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
-            50% { opacity: 0.5; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.1); }
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            }
+
+            50% {
+                opacity: 0.5;
+                box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.1);
+            }
         }
 
         .header-controls {
@@ -328,9 +337,20 @@
             flex-shrink: 0;
         }
 
-        .power-source-banner.copel .power-icon-box { background: #10b981; color: #ffffff; }
-        .power-source-banner.gerador .power-icon-box { background: #f59e0b; color: #ffffff; }
-        .power-source-banner.alerta .power-icon-box { background: #ef4444; color: #ffffff; }
+        .power-source-banner.copel .power-icon-box {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .power-source-banner.gerador .power-icon-box {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        .power-source-banner.alerta .power-icon-box {
+            background: #ef4444;
+            color: #ffffff;
+        }
 
         .power-text-group {
             display: flex;
@@ -386,10 +406,25 @@
             background: #cbd5e1;
         }
 
-        .mode-chip.active-copel { background: #ffffff; color: #059669; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .mode-chip.active-copel .dot { background: #10b981; }
-        .mode-chip.active-gerador { background: #ffffff; color: #d97706; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .mode-chip.active-gerador .dot { background: #f59e0b; }
+        .mode-chip.active-copel {
+            background: #ffffff;
+            color: #059669;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .mode-chip.active-copel .dot {
+            background: #10b981;
+        }
+
+        .mode-chip.active-gerador {
+            background: #ffffff;
+            color: #d97706;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .mode-chip.active-gerador .dot {
+            background: #f59e0b;
+        }
 
         /* --- BARRA DE CONFIGURAÇÃO DE TARIFA KWH --- */
         .tarifa-config-bar {
@@ -560,10 +595,21 @@
             box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
         }
 
-        .norea-kpi-card.kpi-danger { border-left-color: #ef4444; }
-        .norea-kpi-card.kpi-warning { border-left-color: #f59e0b; }
-        .norea-kpi-card.kpi-primary { border-left-color: #3b82f6; }
-        .norea-kpi-card.kpi-success { border-left-color: #10b981; }
+        .norea-kpi-card.kpi-danger {
+            border-left-color: #ef4444;
+        }
+
+        .norea-kpi-card.kpi-warning {
+            border-left-color: #f59e0b;
+        }
+
+        .norea-kpi-card.kpi-primary {
+            border-left-color: #3b82f6;
+        }
+
+        .norea-kpi-card.kpi-success {
+            border-left-color: #10b981;
+        }
 
         .norea-kpi-info {
             display: flex;
@@ -605,10 +651,25 @@
             flex-shrink: 0;
         }
 
-        .kpi-danger .norea-kpi-icon { background: #fef2f2; color: #ef4444; }
-        .kpi-warning .norea-kpi-icon { background: #fffbeb; color: #f59e0b; }
-        .kpi-primary .norea-kpi-icon { background: #eff6ff; color: #3b82f6; }
-        .kpi-success .norea-kpi-icon { background: #ecfdf5; color: #10b981; }
+        .kpi-danger .norea-kpi-icon {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .kpi-warning .norea-kpi-icon {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+
+        .kpi-primary .norea-kpi-icon {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .kpi-success .norea-kpi-icon {
+            background: #ecfdf5;
+            color: #10b981;
+        }
 
         .norea-table-header {
             display: flex;
@@ -725,13 +786,33 @@
             color: #b91c1c;
         }
 
-        .text-blue { color: var(--primary); }
-        .text-water { color: var(--water); }
-        .text-success { color: var(--success); }
-        .text-orange { color: var(--warning); }
-        .text-red { color: var(--danger); }
-        .text-purple { color: var(--purple); }
-        .text-gray { color: var(--gray); }
+        .text-blue {
+            color: var(--primary);
+        }
+
+        .text-water {
+            color: var(--water);
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-orange {
+            color: var(--warning);
+        }
+
+        .text-red {
+            color: var(--danger);
+        }
+
+        .text-purple {
+            color: var(--purple);
+        }
+
+        .text-gray {
+            color: var(--gray);
+        }
 
         .charts-container {
             background: var(--card-bg);
@@ -786,11 +867,23 @@
             margin-bottom: 10px;
         }
 
-        .view-section { display: none; }
-        .view-section.active { display: block; }
-        .chart-wrapper.hidden { display: none; }
+        .view-section {
+            display: none;
+        }
 
-        .view-toggle-btns { display: flex; gap: 5px; }
+        .view-section.active {
+            display: block;
+        }
+
+        .chart-wrapper.hidden {
+            display: none;
+        }
+
+        .view-toggle-btns {
+            display: flex;
+            gap: 5px;
+        }
+
         .btn-toggle {
             padding: 6px 12px;
             background: #e2e8f0;
@@ -800,7 +893,12 @@
             font-size: 13px;
             color: #475569;
         }
-        .btn-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .btn-toggle.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
 
         .table-wrapper {
             display: none;
@@ -813,24 +911,129 @@
             border-radius: 8px;
             width: 100%;
         }
-        .table-wrapper.active { display: block; }
 
-        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-        th { background: #f1f5f9; position: sticky; top: 0; padding: 10px; text-align: center; border-bottom: 2px solid #cbd5e1; z-index: 10; }
-        td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; background-color: #ffffff; }
-        tr:hover td { background-color: #f8fafc; }
+        .table-wrapper.active {
+            display: block;
+        }
 
-        .tabela-congelada th:nth-child(1), .tabela-congelada td:nth-child(1) { position: sticky; left: 0; min-width: 95px; z-index: 20; background-color: #ffffff; }
-        .tabela-congelada th:nth-child(2), .tabela-congelada td:nth-child(2) { position: sticky; left: 95px; min-width: 65px; z-index: 20; border-right: 2px solid #cbd5e1; background-color: #ffffff; }
-        .tabela-congelada th:nth-child(1), .tabela-congelada th:nth-child(2) { z-index: 30; background-color: #e2e8f0; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 14px;
+        }
 
-        .linha-total-dia td { background-color: #e0f2fe !important; font-weight: bold; border-top: 2px solid #0284c7; border-bottom: 2px solid #0284c7; }
+        th {
+            background: #f1f5f9;
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 2px solid #cbd5e1;
+            z-index: 10;
+        }
 
-        .badge-manual { background-color: #fee2e2; color: #ef4444; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #fca5a5; }
-        .badge-auto { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #86efac; }
-        .badge-copel { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #6ee7b7; }
-        .badge-gerador { background-color: #fef3c7; color: #d97706; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #fcd34d; }
-        .badge-descarte { background-color: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #7dd3fc; }
+        td {
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .tabela-congelada th:nth-child(1),
+        .tabela-congelada td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            min-width: 95px;
+            z-index: 20;
+            background-color: #ffffff;
+        }
+
+        .tabela-congelada th:nth-child(2),
+        .tabela-congelada td:nth-child(2) {
+            position: sticky;
+            left: 95px;
+            min-width: 65px;
+            z-index: 20;
+            border-right: 2px solid #cbd5e1;
+            background-color: #ffffff;
+        }
+
+        .tabela-congelada th:nth-child(1),
+        .tabela-congelada th:nth-child(2) {
+            z-index: 30;
+            background-color: #e2e8f0;
+        }
+
+        .linha-total-dia td {
+            background-color: #e0f2fe !important;
+            font-weight: bold;
+            border-top: 2px solid #0284c7;
+            border-bottom: 2px solid #0284c7;
+        }
+
+        .badge-manual {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 11.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #fca5a5;
+        }
+
+        .badge-auto {
+            background-color: #dcfce7;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 11.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #86efac;
+        }
+
+        .badge-copel {
+            background-color: #dcfce7;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            display: inline-block;
+            border: 1px solid #6ee7b7;
+        }
+
+        .badge-gerador {
+            background-color: #fef3c7;
+            color: #d97706;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            display: inline-block;
+            border: 1px solid #fcd34d;
+        }
+
+        .badge-descarte {
+            background-color: #e0f2fe;
+            color: #0284c7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            display: inline-block;
+            border: 1px solid #7dd3fc;
+        }
 
         .footer {
             position: fixed;
@@ -845,40 +1048,165 @@
             z-index: 500;
             border-top: 1px solid #334155;
         }
-        .footer strong { color: #ffffff; }
+
+        .footer strong {
+            color: #ffffff;
+        }
 
         /* MODAIS */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(3px);
             z-index: 2000;
-            justify-content: center; align-items: center;
+            justify-content: center;
+            align-items: center;
             padding: 15px;
         }
-        .modal-overlay.active { display: flex; }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
         .modal-box {
-            background: #ffffff; width: 100%; max-width: 460px;
-            border-radius: 14px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 14px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
-        .modal-header { background: var(--sidebar-bg); color: white; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
-        .modal-header h3 { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .modal-close { background: none; border: none; color: #cbd5e1; font-size: 22px; cursor: pointer; }
-        .modal-body { padding: 24px; }
-        .modal-info-aba { background: #f1f5f9; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #475569; margin-bottom: 18px; border-left: 4px solid var(--primary); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 18px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-group label { font-size: 12px; font-weight: 600; color: #475569; text-transform: uppercase; }
-        .atalhos-periodo { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-        .btn-atalho { flex: 1; padding: 7px 10px; font-size: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; color: #334155; font-weight: 500; }
-        .btn-atalho:hover { background: #e2e8f0; }
-        .progress-status { display: none; margin-top: 15px; padding: 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 13px; text-align: center; font-weight: 500; }
-        .modal-footer { padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
-        .btn-cancelar { padding: 9px 16px; background: #e2e8f0; color: #475569; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
-        .btn-confirmar-export { padding: 9px 20px; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+        .modal-header {
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-info-aba {
+            background: #f1f5f9;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 18px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+        }
+
+        .atalhos-periodo {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-atalho {
+            flex: 1;
+            padding: 7px 10px;
+            font-size: 12px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .btn-atalho:hover {
+            background: #e2e8f0;
+        }
+
+        .progress-status {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-size: 13px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancelar {
+            padding: 9px 16px;
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-confirmar-export {
+            padding: 9px 20px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
         .senha-input-box {
             width: 100%;
@@ -892,10 +1220,12 @@
             outline: none;
             transition: 0.2s;
         }
+
         .senha-input-box:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }
+
         .senha-erro-msg {
             display: none;
             color: #dc2626;
@@ -911,6 +1241,7 @@
                 flex-direction: column;
                 overflow-x: hidden;
             }
+
             .sidebar {
                 width: 100%;
                 height: auto;
@@ -918,13 +1249,16 @@
                 top: auto;
                 left: auto;
             }
+
             .sidebar-header {
                 justify-content: space-between;
                 padding: 15px 20px;
             }
+
             .hamburger {
                 display: block;
             }
+
             .nav-items {
                 display: none;
                 position: absolute;
@@ -936,110 +1270,146 @@
                 max-height: 300px;
                 overflow-y: auto;
             }
+
             .nav-items.open {
                 display: flex;
             }
+
             .main-content {
                 margin-left: 0;
                 padding: 15px;
                 padding-bottom: 90px;
                 width: 100%;
             }
+
             .header {
                 flex-direction: column;
                 align-items: stretch;
                 gap: 15px;
             }
+
             .header h1 {
                 font-size: 22px;
                 text-align: center;
             }
+
             .header-controls {
                 flex-direction: column;
                 align-items: stretch;
                 width: 100%;
             }
+
             .scada-clock-box {
                 width: 100%;
                 justify-content: center;
             }
-            .date-picker, .select-filtro, .btn-atualizar {
+
+            .date-picker,
+            .select-filtro,
+            .btn-atualizar {
                 width: 100%;
             }
+
             .export-group {
                 flex-direction: column;
                 width: 100%;
             }
+
             .tarifa-config-bar {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .tarifa-controls {
                 width: 100%;
             }
+
             .tarifa-input-group {
                 flex: 1;
             }
-            .cards-grid, .norea-kpi-grid {
+
+            .cards-grid,
+            .norea-kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
-            .card, .norea-kpi-card {
+
+            .card,
+            .norea-kpi-card {
                 padding: 14px 12px;
                 min-width: 0;
             }
-            .card h3, .norea-kpi-label {
+
+            .card h3,
+            .norea-kpi-label {
                 font-size: 10.5px;
                 white-space: normal;
                 line-height: 1.2;
                 margin-bottom: 4px;
             }
-            .card .value, .norea-kpi-value {
+
+            .card .value,
+            .norea-kpi-value {
                 font-size: 19px;
             }
+
             .norea-kpi-icon {
                 width: 36px;
                 height: 36px;
                 font-size: 17px;
             }
-            .norea-filters-bar, .norea-search-input {
+
+            .norea-filters-bar,
+            .norea-search-input {
                 width: 100%;
                 min-width: 0;
             }
+
             .norea-pill-group {
                 width: 100%;
             }
+
             .norea-pill-btn {
                 flex: 1;
                 text-align: center;
             }
+
             .power-source-banner {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .power-modes-switch {
                 justify-content: center;
             }
+
             .chart-header {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .chart-controls {
                 flex-direction: column;
                 align-items: stretch;
                 width: 100%;
             }
-            .chart-range-btns, .view-toggle-btns {
+
+            .chart-range-btns,
+            .view-toggle-btns {
                 width: 100%;
                 display: flex;
             }
-            .btn-range, .btn-toggle {
+
+            .btn-range,
+            .btn-toggle {
                 flex: 1;
                 text-align: center;
             }
+
             .chart-wrapper {
                 height: 280px;
             }
+
             .footer {
                 left: 0;
                 width: 100vw;
@@ -1086,8 +1456,10 @@
                 <input type="date" id="dataBusca" class="date-picker">
                 <button class="btn-atualizar" onclick="buscarHistorico()">🔄 Carregar Dia</button>
                 <div class="export-group">
-                    <button class="btn-atualizar" style="background: #10b981;" onclick="abrirModalExportacao('excel')">📊 Exportar Excel</button>
-                    <button class="btn-atualizar" style="background: #ef4444;" onclick="abrirModalExportacao('pdf')">📄 Exportar PDF</button>
+                    <button class="btn-atualizar" style="background: #10b981;"
+                        onclick="abrirModalExportacao('excel')">📊 Exportar Excel</button>
+                    <button class="btn-atualizar" style="background: #ef4444;" onclick="abrirModalExportacao('pdf')">📄
+                        Exportar PDF</button>
                 </div>
             </div>
         </div>
@@ -1096,43 +1468,130 @@
         <div id="view-temperaturas" class="view-section active">
             <h2 class="section-title">Temperatura Ambiente</h2>
             <div class="cards-grid">
-                <div class="card"><h3>CMS (10ºC)</h3><div class="value text-blue"><span id="rt-cms">--</span> °C</div></div>
-                <div class="card"><h3>ENVASE CMS (10ºC)</h3><div class="value text-blue"><span id="rt-envaseCms">--</span> °C</div></div>
-                <div class="card"><h3>Sala Cortes 1 (12ºC)</h3><div class="value text-blue"><span id="rt-salaCortes1">--</span> °C</div></div>
-                <div class="card"><h3>Sala Cortes 2 (12ºC)</h3><div class="value text-blue"><span id="rt-salaCortes2">--</span> °C</div></div>
-                <div class="card"><h3>Abast. IQF (12ºC)</h3><div class="value text-blue"><span id="rt-abastiqf">--</span> °C</div></div>
-                <div class="card"><h3>Emb. Prim. IQF (13ºC)</h3><div class="value text-blue"><span id="rt-embprimariaiqf">--</span> °C</div></div>
-                <div class="card"><h3>Frango Inteiro (12ºC)</h3><div class="value text-blue"><span id="rt-frangointeiro">--</span> °C</div></div>
-                <div class="card"><h3>Temperados (12ºC)</h3><div class="value text-blue"><span id="rt-temperados">--</span> °C</div></div>
-                <div class="card"><h3>Chillers (13ºC)</h3><div class="value text-blue"><span id="rt-chillers">--</span> °C</div></div>
-                <div class="card"><h3>Miúdos (13ºC)</h3><div class="value text-blue"><span id="rt-miudos">--</span> °C</div></div>
-                <div class="card"><h3>Padronização (12ºC)</h3><div class="value text-blue"><span id="rt-padronizacao">--</span> °C</div></div>
-                <div class="card"><h3>Paletização (11ºC)</h3><div class="value text-blue"><span id="rt-paletizacao">--</span> °C</div></div>
+                <div class="card">
+                    <h3>CMS (10ºC)</h3>
+                    <div class="value text-blue"><span id="rt-cms">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>ENVASE CMS (10ºC)</h3>
+                    <div class="value text-blue"><span id="rt-envaseCms">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Sala Cortes 1 (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-salaCortes1">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Sala Cortes 2 (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-salaCortes2">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Abast. IQF (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-abastiqf">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Emb. Prim. IQF (13ºC)</h3>
+                    <div class="value text-blue"><span id="rt-embprimariaiqf">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Frango Inteiro (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-frangointeiro">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Temperados (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-temperados">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chillers (13ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chillers">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Miúdos (13ºC)</h3>
+                    <div class="value text-blue"><span id="rt-miudos">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Padronização (12ºC)</h3>
+                    <div class="value text-blue"><span id="rt-padronizacao">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Paletização (11ºC)</h3>
+                    <div class="value text-blue"><span id="rt-paletizacao">--</span> °C</div>
+                </div>
             </div>
 
             <h2 class="section-title">Chillers</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Chil. Condicionais (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-condicionais">--</span> °C</div></div>
-                <div class="card"><h3>Pré-Chiller Ent. (16ºC)</h3><div class="value text-blue"><span id="rt-pre-chiller-entrada">--</span> °C</div></div>
-                <div class="card"><h3>Pré-Chiller Saída (16ºC)</h3><div class="value text-blue"><span id="rt-pre-chiller-saida">--</span> °C</div></div>
-                <div class="card"><h3>Chiller 1 Ent. (4ºC)</h3><div class="value text-blue"><span id="rt-chiller1-entrada">--</span> °C</div></div>
-                <div class="card"><h3>Chiller 1 Saída (4ºC)</h3><div class="value text-blue"><span id="rt-chiller1-saida">--</span> °C</div></div>
-                <div class="card"><h3>Chiller 2 Ent. (4ºC)</h3><div class="value text-blue"><span id="rt-chiller2-entrada">--</span> °C</div></div>
-                <div class="card"><h3>Chiller 2 Saída (4ºC)</h3><div class="value text-blue"><span id="rt-chiller2-saida">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Coração (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-coracao">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Fígado (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-figado">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Moela (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-moela">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Cabeça (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-cabeca">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Pé 1 (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-pe1">--</span> °C</div></div>
-                <div class="card"><h3>Chiller Pé 2 (4ºC)</h3><div class="value text-blue"><span id="rt-chiller-pe2">--</span> °C</div></div>
+                <div class="card">
+                    <h3>Chil. Condicionais (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-condicionais">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Pré-Chiller Ent. (16ºC)</h3>
+                    <div class="value text-blue"><span id="rt-pre-chiller-entrada">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Pré-Chiller Saída (16ºC)</h3>
+                    <div class="value text-blue"><span id="rt-pre-chiller-saida">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 1 Ent. (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller1-entrada">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 1 Saída (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller1-saida">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 2 Ent. (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller2-entrada">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 2 Saída (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller2-saida">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Coração (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-coracao">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Fígado (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-figado">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Moela (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-moela">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Cabeça (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-cabeca">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Pé 1 (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-pe1">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller Pé 2 (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-chiller-pe2">--</span> °C</div>
+                </div>
             </div>
 
             <h2 class="section-title">Abastecimento</h2>
             <div class="cards-grid" style="margin-bottom: 30px;">
-                <div class="card"><h3>Abast. Pré-Chiller (2ºC)</h3><div class="value text-blue"><span id="rt-abast-pre-chiller">--</span> °C</div></div>
-                <div class="card"><h3>Retmac Pré-Chiller</h3><div class="value text-blue"><span id="rt-retmac-pre-chiller">--</span> °C</div></div>
-                <div class="card"><h3>Abast. Chiller 2 (2ºC)</h3><div class="value text-blue"><span id="rt-abast-chiller2">--</span> °C</div></div>
-                <div class="card"><h3>Retmac Chiller 2 (4ºC)</h3><div class="value text-blue"><span id="rt-retmac-chiller2">--</span> °C</div></div>
+                <div class="card">
+                    <h3>Abast. Pré-Chiller (2ºC)</h3>
+                    <div class="value text-blue"><span id="rt-abast-pre-chiller">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Retmac Pré-Chiller</h3>
+                    <div class="value text-blue"><span id="rt-retmac-pre-chiller">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Abast. Chiller 2 (2ºC)</h3>
+                    <div class="value text-blue"><span id="rt-abast-chiller2">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Retmac Chiller 2 (4ºC)</h3>
+                    <div class="value text-blue"><span id="rt-retmac-chiller2">--</span> °C</div>
+                </div>
             </div>
 
             <div class="charts-container">
@@ -1172,12 +1631,16 @@
                             <option value="retmac_chiller2">Retmac Chiller 2</option>
                         </select>
                         <div class="chart-range-btns">
-                            <button class="btn-range active" id="btn-janela-2h-temp" onclick="mudarJanelaTempo('temp', 120)">🔍 Últimas 2h</button>
-                            <button class="btn-range" id="btn-janela-dia-temp" onclick="mudarJanelaTempo('temp', 'tudo')">📈 Dia Todo</button>
+                            <button class="btn-range active" id="btn-janela-2h-temp"
+                                onclick="mudarJanelaTempo('temp', 120)">🔍 Últimas 2h</button>
+                            <button class="btn-range" id="btn-janela-dia-temp"
+                                onclick="mudarJanelaTempo('temp', 'tudo')">📈 Dia Todo</button>
                         </div>
                         <div class="view-toggle-btns">
-                            <button class="btn-toggle active" id="btn-graf-temp" onclick="alternarVisao('temp', 'grafico')">📊 Gráfico</button>
-                            <button class="btn-toggle" id="btn-tab-temp" onclick="alternarVisao('temp', 'tabela')">📋 Tabela</button>
+                            <button class="btn-toggle active" id="btn-graf-temp"
+                                onclick="alternarVisao('temp', 'grafico')">📊 Gráfico</button>
+                            <button class="btn-toggle" id="btn-tab-temp" onclick="alternarVisao('temp', 'tabela')">📋
+                                Tabela</button>
                         </div>
                     </div>
                 </div>
@@ -1186,13 +1649,37 @@
                     <table class="tabela-congelada">
                         <thead>
                             <tr>
-                                <th>Data</th><th>Hora</th><th>CMS</th><th>Env. CMS</th><th>Cortes 1</th><th>Cortes 2</th>
-                                <th>Abast. IQF</th><th>Emb. IQF</th><th>F. Inteiro</th><th>Temp.</th><th>Chillers</th>
-                                <th>Miúdos</th><th>Padron.</th><th>Paletiz.</th><th>Chil. Condic.</th><th>Pré-Chil. Ent.</th>
-                                <th>Pré-Chil. Sai.</th><th>Chil. 1 Ent.</th><th>Chil. 1 Sai.</th><th>Chil. 2 Ent.</th>
-                                <th>Chil. 2 Sai.</th><th>Chil. Coração</th><th>Chil. Fígado</th><th>Chil. Moela</th>
-                                <th>Chil. Cabeça</th><th>Chil. Pé 1</th><th>Chil. Pé 2</th><th>Abast. Pré-Chil.</th>
-                                <th>Retmac Pré-Chil.</th><th>Abast. Chil. 2</th><th>Retmac Chil. 2</th>
+                                <th>Data</th>
+                                <th>Hora</th>
+                                <th>CMS</th>
+                                <th>Env. CMS</th>
+                                <th>Cortes 1</th>
+                                <th>Cortes 2</th>
+                                <th>Abast. IQF</th>
+                                <th>Emb. IQF</th>
+                                <th>F. Inteiro</th>
+                                <th>Temp.</th>
+                                <th>Chillers</th>
+                                <th>Miúdos</th>
+                                <th>Padron.</th>
+                                <th>Paletiz.</th>
+                                <th>Chil. Condic.</th>
+                                <th>Pré-Chil. Ent.</th>
+                                <th>Pré-Chil. Sai.</th>
+                                <th>Chil. 1 Ent.</th>
+                                <th>Chil. 1 Sai.</th>
+                                <th>Chil. 2 Ent.</th>
+                                <th>Chil. 2 Sai.</th>
+                                <th>Chil. Coração</th>
+                                <th>Chil. Fígado</th>
+                                <th>Chil. Moela</th>
+                                <th>Chil. Cabeça</th>
+                                <th>Chil. Pé 1</th>
+                                <th>Chil. Pé 2</th>
+                                <th>Abast. Pré-Chil.</th>
+                                <th>Retmac Pré-Chil.</th>
+                                <th>Abast. Chil. 2</th>
+                                <th>Retmac Chil. 2</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-temp"></tbody>
@@ -1209,7 +1696,8 @@
                     <div class="power-text-group">
                         <span class="power-eyebrow">Status de Alimentação da Planta</span>
                         <div class="power-title" id="titulo-fonte-alimentacao">Verificando fonte de energia...</div>
-                        <span class="power-subtitle" id="subtitulo-fonte-alimentacao">Sincronizando leitura com o painel principal</span>
+                        <span class="power-subtitle" id="subtitulo-fonte-alimentacao">Sincronizando leitura com o painel
+                            principal</span>
                     </div>
                 </div>
                 <div class="power-modes-switch">
@@ -1230,55 +1718,125 @@
                 <div class="tarifa-controls">
                     <div class="tarifa-input-group" id="tarifa-input-wrapper">
                         <span class="tarifa-prefix">R$</span>
-                        <input type="number" step="0.0001" min="0" id="inputTarifaKwh" class="tarifa-input" value="0.5000" disabled>
+                        <input type="number" step="0.0001" min="0" id="inputTarifaKwh" class="tarifa-input"
+                            value="0.5000" disabled>
                         <span class="tarifa-suffix">/ kWh</span>
                     </div>
-                    <button type="button" class="btn-tarifa btn-tarifa-unlock" id="btnDesbloquearTarifa" onclick="abrirModalSenhaTarifa()">🔒 Alterar</button>
-                    <button type="button" class="btn-tarifa btn-tarifa-save" id="btnSalvarTarifa" style="display: none;" onclick="salvarNovaTarifaKwh()">✅ Salvar</button>
-                    <button type="button" class="btn-tarifa btn-tarifa-cancel" id="btnCancelarTarifa" style="display: none;" onclick="cancelarEdicaoTarifa()">✖ Cancelar</button>
+                    <button type="button" class="btn-tarifa btn-tarifa-unlock" id="btnDesbloquearTarifa"
+                        onclick="abrirModalSenhaTarifa()">🔒 Alterar</button>
+                    <button type="button" class="btn-tarifa btn-tarifa-save" id="btnSalvarTarifa" style="display: none;"
+                        onclick="salvarNovaTarifaKwh()">✅ Salvar</button>
+                    <button type="button" class="btn-tarifa btn-tarifa-cancel" id="btnCancelarTarifa"
+                        style="display: none;" onclick="cancelarEdicaoTarifa()">✖ Cancelar</button>
                 </div>
             </div>
 
             <h2 class="section-title">Resumo Geral (Fábrica)</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-total">--</span> kW</div></div>
-                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-total">--</span> kWh</div></div>
-                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-total">--</span> kWh/h</div></div>
-                <div class="card"><h3>Acumulado Mensal</h3><div class="value text-purple"><span id="rt-mensal-total">--</span> kWh</div></div>
-                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-total">--</span></div></div>
-                <div class="card"><h3>Custo Acumulado mês</h3><div class="value text-red">R$ <span id="rt-custo-mensal-total">--</span></div></div>
+                <div class="card">
+                    <h3>Consumo Real</h3>
+                    <div class="value text-orange"><span id="rt-pot-total">--</span> kW</div>
+                </div>
+                <div class="card">
+                    <h3>Consumo Hoje</h3>
+                    <div class="value text-success"><span id="rt-kwh-total">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Média por Hora</h3>
+                    <div class="value text-blue"><span id="rt-media-total">--</span> kWh/h</div>
+                </div>
+                <div class="card">
+                    <h3>Acumulado Mensal</h3>
+                    <div class="value text-purple"><span id="rt-mensal-total">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Custo Hoje</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-total">--</span></div>
+                </div>
+                <div class="card">
+                    <h3>Custo Acumulado mês</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-mensal-total">--</span></div>
+                </div>
             </div>
 
             <h2 class="section-title">Abatedouro</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-abatedouro">--</span> kW</div></div>
-                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-abatedouro">--</span> kWh</div></div>
-                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-abatedouro">--</span> kWh/h</div></div>
-                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-abatedouro">--</span></div></div>
+                <div class="card">
+                    <h3>Consumo Real</h3>
+                    <div class="value text-orange"><span id="rt-pot-abatedouro">--</span> kW</div>
+                </div>
+                <div class="card">
+                    <h3>Consumo Hoje</h3>
+                    <div class="value text-success"><span id="rt-kwh-abatedouro">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Média por Hora</h3>
+                    <div class="value text-blue"><span id="rt-media-abatedouro">--</span> kWh/h</div>
+                </div>
+                <div class="card">
+                    <h3>Custo Hoje</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-abatedouro">--</span></div>
+                </div>
             </div>
 
             <h2 class="section-title">Sala de Máquinas</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-sala">--</span> kW</div></div>
-                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-sala">--</span> kWh</div></div>
-                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-sala">--</span> kWh/h</div></div>
-                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-sala">--</span></div></div>
+                <div class="card">
+                    <h3>Consumo Real</h3>
+                    <div class="value text-orange"><span id="rt-pot-sala">--</span> kW</div>
+                </div>
+                <div class="card">
+                    <h3>Consumo Hoje</h3>
+                    <div class="value text-success"><span id="rt-kwh-sala">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Média por Hora</h3>
+                    <div class="value text-blue"><span id="rt-media-sala">--</span> kWh/h</div>
+                </div>
+                <div class="card">
+                    <h3>Custo Hoje</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-sala">--</span></div>
+                </div>
             </div>
 
             <h2 class="section-title">Reciclagem Animal</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-reaproveitamento">--</span> kW</div></div>
-                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-reaproveitamento">--</span> kWh</div></div>
-                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-reaproveitamento">--</span> kWh/h</div></div>
-                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-reaproveitamento">--</span></div></div>
+                <div class="card">
+                    <h3>Consumo Real</h3>
+                    <div class="value text-orange"><span id="rt-pot-reaproveitamento">--</span> kW</div>
+                </div>
+                <div class="card">
+                    <h3>Consumo Hoje</h3>
+                    <div class="value text-success"><span id="rt-kwh-reaproveitamento">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Média por Hora</h3>
+                    <div class="value text-blue"><span id="rt-media-reaproveitamento">--</span> kWh/h</div>
+                </div>
+                <div class="card">
+                    <h3>Custo Hoje</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-reaproveitamento">--</span></div>
+                </div>
             </div>
 
             <h2 class="section-title">Administrativo</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Consumo Real</h3><div class="value text-orange"><span id="rt-pot-administrativo">--</span> kW</div></div>
-                <div class="card"><h3>Consumo Hoje</h3><div class="value text-success"><span id="rt-kwh-administrativo">--</span> kWh</div></div>
-                <div class="card"><h3>Média por Hora</h3><div class="value text-blue"><span id="rt-media-administrativo">--</span> kWh/h</div></div>
-                <div class="card"><h3>Custo Hoje</h3><div class="value text-red">R$ <span id="rt-custo-administrativo">--</span></div></div>
+                <div class="card">
+                    <h3>Consumo Real</h3>
+                    <div class="value text-orange"><span id="rt-pot-administrativo">--</span> kW</div>
+                </div>
+                <div class="card">
+                    <h3>Consumo Hoje</h3>
+                    <div class="value text-success"><span id="rt-kwh-administrativo">--</span> kWh</div>
+                </div>
+                <div class="card">
+                    <h3>Média por Hora</h3>
+                    <div class="value text-blue"><span id="rt-media-administrativo">--</span> kWh/h</div>
+                </div>
+                <div class="card">
+                    <h3>Custo Hoje</h3>
+                    <div class="value text-red">R$ <span id="rt-custo-administrativo">--</span></div>
+                </div>
             </div>
 
             <div class="charts-container">
@@ -1294,12 +1852,16 @@
                             <option value="administrativo">Administrativo</option>
                         </select>
                         <div class="chart-range-btns">
-                            <button class="btn-range active" id="btn-janela-2h-energia" onclick="mudarJanelaTempo('energia', 120)">🔍 Últimas 2h</button>
-                            <button class="btn-range" id="btn-janela-dia-energia" onclick="mudarJanelaTempo('energia', 'tudo')">📈 Dia Todo</button>
+                            <button class="btn-range active" id="btn-janela-2h-energia"
+                                onclick="mudarJanelaTempo('energia', 120)">🔍 Últimas 2h</button>
+                            <button class="btn-range" id="btn-janela-dia-energia"
+                                onclick="mudarJanelaTempo('energia', 'tudo')">📈 Dia Todo</button>
                         </div>
                         <div class="view-toggle-btns">
-                            <button class="btn-toggle active" id="btn-graf-energia" onclick="alternarVisao('energia', 'grafico')">📊 Gráfico</button>
-                            <button class="btn-toggle" id="btn-tab-energia" onclick="alternarVisao('energia', 'tabela')">📋 Tabela</button>
+                            <button class="btn-toggle active" id="btn-graf-energia"
+                                onclick="alternarVisao('energia', 'grafico')">📊 Gráfico</button>
+                            <button class="btn-toggle" id="btn-tab-energia"
+                                onclick="alternarVisao('energia', 'tabela')">📋 Tabela</button>
                         </div>
                     </div>
                 </div>
@@ -1308,11 +1870,20 @@
                     <table class="tabela-congelada">
                         <thead>
                             <tr>
-                                <th>Data</th><th>Hora</th><th>CCM1 Tensão (V)</th><th>CCM1 Potência (kW)</th>
-                                <th>CCM2 Tensão (V)</th><th>CCM2 Potência (kW)</th><th>QGBT1 Tensão (V)</th>
-                                <th>QGBT1 Potência (kW)</th><th>QGBT2 Tensão (V)</th><th>QGBT2 Potência (kW)</th>
-                                <th>Reaprov. Tensão (V)</th><th>Reaprov. Potência (kW)</th>
-                                <th>Adm. Tensão (V)</th><th>Adm. Potência (kW)</th>
+                                <th>Data</th>
+                                <th>Hora</th>
+                                <th>CCM1 Tensão (V)</th>
+                                <th>CCM1 Potência (kW)</th>
+                                <th>CCM2 Tensão (V)</th>
+                                <th>CCM2 Potência (kW)</th>
+                                <th>QGBT1 Tensão (V)</th>
+                                <th>QGBT1 Potência (kW)</th>
+                                <th>QGBT2 Tensão (V)</th>
+                                <th>QGBT2 Potência (kW)</th>
+                                <th>Reaprov. Tensão (V)</th>
+                                <th>Reaprov. Potência (kW)</th>
+                                <th>Adm. Tensão (V)</th>
+                                <th>Adm. Potência (kW)</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-energia"></tbody>
@@ -1329,32 +1900,92 @@
                     <h3 style="color: #0284c7; font-weight: bold;">Total Consumo Dia</h3>
                     <div class="value text-water"><span id="rt-total-agua-geral-soma">--</span> m³</div>
                 </div>
-                
+
                 <div class="card" style="border-left: 4px solid #0284c7; background: #f8fafc;">
                     <h3 style="color: #0369a1;">Média (adultora + tanques)</h3>
                     <div class="value text-water"><span id="rt-vazao-momentanea-adutora">--</span> m³/h</div>
                 </div>
-                <div class="card"><h3>Pré-Chiller</h3><div class="value text-water"><span id="rt-total-agua-pre-chiller">--</span> m³</div></div>
-                <div class="card"><h3>Chiller 1</h3><div class="value text-water"><span id="rt-total-agua-chiller1">--</span> m³</div></div>
-                <div class="card"><h3>Chiller 2</h3><div class="value text-water"><span id="rt-total-agua-chiller2">--</span> m³</div></div>
-                <div class="card"><h3>Condicionais</h3><div class="value text-water"><span id="rt-total-agua-condicionais">--</span> m³</div></div>
-                <div class="card"><h3>Coração</h3><div class="value text-water"><span id="rt-total-agua-coracao">--</span> m³</div></div>
-                <div class="card"><h3>Fígado</h3><div class="value text-water"><span id="rt-total-agua-figado">--</span> m³</div></div>
-                <div class="card"><h3>Moela</h3><div class="value text-water"><span id="rt-total-agua-moela">--</span> m³</div></div>
-                <div class="card"><h3>Cabeça</h3><div class="value text-water"><span id="rt-total-agua-cabeca">--</span> m³</div></div>
-                <div class="card"><h3>Pé 1</h3><div class="value text-water"><span id="rt-total-agua-pe1">--</span> m³</div></div>
-                <div class="card"><h3>Pé 2</h3><div class="value text-water"><span id="rt-total-agua-pe2">--</span> m³</div></div>
-                <div class="card"><h3>Chuveiro Final</h3><div class="value text-water"><span id="rt-total-agua-chuveiro-final">--</span> m³</div></div>
-                <div class="card"><h3>Tanque Escalda</h3><div class="value text-water"><span id="rt-total-agua-tanque-escalda">--</span> m³</div></div>
-                <div class="card"><h3>Tanques Água</h3><div class="value text-water"><span id="rt-total-agua-tanques-agua">--</span> m³</div></div>
-                <div class="card"><h3>Geral Adutora / Abt</h3><div class="value text-water"><span id="rt-total-agua-geral-adultora-abt">--</span> m³</div></div>
+                <div class="card">
+                    <h3>Pré-Chiller</h3>
+                    <div class="value text-water"><span id="rt-total-agua-pre-chiller">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 1</h3>
+                    <div class="value text-water"><span id="rt-total-agua-chiller1">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Chiller 2</h3>
+                    <div class="value text-water"><span id="rt-total-agua-chiller2">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Condicionais</h3>
+                    <div class="value text-water"><span id="rt-total-agua-condicionais">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Coração</h3>
+                    <div class="value text-water"><span id="rt-total-agua-coracao">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Fígado</h3>
+                    <div class="value text-water"><span id="rt-total-agua-figado">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Moela</h3>
+                    <div class="value text-water"><span id="rt-total-agua-moela">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Cabeça</h3>
+                    <div class="value text-water"><span id="rt-total-agua-cabeca">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Pé 1</h3>
+                    <div class="value text-water"><span id="rt-total-agua-pe1">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Pé 2</h3>
+                    <div class="value text-water"><span id="rt-total-agua-pe2">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Chuveiro Final</h3>
+                    <div class="value text-water"><span id="rt-total-agua-chuveiro-final">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Tanque Escalda</h3>
+                    <div class="value text-water"><span id="rt-total-agua-tanque-escalda">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Tanques Água</h3>
+                    <div class="value text-water"><span id="rt-total-agua-tanques-agua">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Geral Adutora / Abt</h3>
+                    <div class="value text-water"><span id="rt-total-agua-geral-adultora-abt">--</span> m³</div>
+                </div>
 
-                <div class="card"><h3>Geral Abatedouro</h3><div class="value text-water"><span id="rt-total-agua-geral-abate">--</span> m³</div></div>
-                <div class="card"><h3>Escaldador Patas</h3><div class="value text-water"><span id="rt-total-agua-escaldador-patas">--</span> m³</div></div>
-                <div class="card"><h3>Água 65ºC (depenadeira)</h3><div class="value text-water"><span id="rt-total-agua-saida-depenadeira">--</span> m³</div></div>
-                <div class="card"><h3>Bomba Trocador das Placas</h3><div class="value text-water"><span id="rt-total-agua-trocador-placas">--</span> m³</div></div>
-                <div class="card"><h3>Cozinha</h3><div class="value text-water"><span id="rt-total-agua-cozinha">--</span> m³</div></div>
-                <div class="card"><h3>Administrativo</h3><div class="value text-water"><span id="rt-total-agua-adm">--</span> m³</div></div>
+                <div class="card">
+                    <h3>Geral Abatedouro</h3>
+                    <div class="value text-water"><span id="rt-total-agua-geral-abate">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Escaldador Patas</h3>
+                    <div class="value text-water"><span id="rt-total-agua-escaldador-patas">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Água 65ºC (depenadeira)</h3>
+                    <div class="value text-water"><span id="rt-total-agua-saida-depenadeira">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Bomba Trocador das Placas</h3>
+                    <div class="value text-water"><span id="rt-total-agua-trocador-placas">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Cozinha</h3>
+                    <div class="value text-water"><span id="rt-total-agua-cozinha">--</span> m³</div>
+                </div>
+                <div class="card">
+                    <h3>Administrativo</h3>
+                    <div class="value text-water"><span id="rt-total-agua-adm">--</span> m³</div>
+                </div>
             </div>
 
             <div class="charts-container">
@@ -1384,12 +2015,16 @@
                             <option value="adm">Administrativo</option>
                         </select>
                         <div class="chart-range-btns">
-                            <button class="btn-range active" id="btn-janela-2h-agua" onclick="mudarJanelaTempo('agua', 120)">🔍 Últimas 2h</button>
-                            <button class="btn-range" id="btn-janela-dia-agua" onclick="mudarJanelaTempo('agua', 'tudo')">📈 Dia Todo</button>
+                            <button class="btn-range active" id="btn-janela-2h-agua"
+                                onclick="mudarJanelaTempo('agua', 120)">🔍 Últimas 2h</button>
+                            <button class="btn-range" id="btn-janela-dia-agua"
+                                onclick="mudarJanelaTempo('agua', 'tudo')">📈 Dia Todo</button>
                         </div>
                         <div class="view-toggle-btns">
-                            <button class="btn-toggle active" id="btn-graf-agua" onclick="alternarVisao('agua', 'grafico')">📊 Gráfico</button>
-                            <button class="btn-toggle" id="btn-tab-agua" onclick="alternarVisao('agua', 'tabela')">📋 Tabela</button>
+                            <button class="btn-toggle active" id="btn-graf-agua"
+                                onclick="alternarVisao('agua', 'grafico')">📊 Gráfico</button>
+                            <button class="btn-toggle" id="btn-tab-agua" onclick="alternarVisao('agua', 'tabela')">📋
+                                Tabela</button>
                         </div>
                     </div>
                 </div>
@@ -1398,13 +2033,29 @@
                     <table class="tabela-congelada">
                         <thead>
                             <tr>
-                                <th>Data</th><th>Hora</th><th style="background-color: #bae6fd; color: #0369a1;">Total Setores (m³)</th>
-                                <th>Pré-Chiller (m³)</th><th>Chil. 1 (m³)</th><th>Chil. 2 (m³)</th><th>Condicionais (m³)</th>
-                                <th>Coração (m³)</th><th>Fígado (m³)</th><th>Moela (m³)</th><th>Cabeça (m³)</th>
-                                <th>Pé 1 (m³)</th><th>Pé 2 (m³)</th><th>Chuveiro (m³)</th><th>Tanq. Escalda (m³)</th>
-                                <th>Tanques Água (m³)</th><th>Ger. Adut. Abt (m³)</th><th>Ger. Abate (m³)</th>
-                                <th>Escaldador Patas (m³)</th><th>Saída Depenadeira (m³)</th><th>Trocador Placas (m³)</th>
-                                <th>Cozinha (m³)</th><th>Administrativo (m³)</th>
+                                <th>Data</th>
+                                <th>Hora</th>
+                                <th style="background-color: #bae6fd; color: #0369a1;">Total Setores (m³)</th>
+                                <th>Pré-Chiller (m³)</th>
+                                <th>Chil. 1 (m³)</th>
+                                <th>Chil. 2 (m³)</th>
+                                <th>Condicionais (m³)</th>
+                                <th>Coração (m³)</th>
+                                <th>Fígado (m³)</th>
+                                <th>Moela (m³)</th>
+                                <th>Cabeça (m³)</th>
+                                <th>Pé 1 (m³)</th>
+                                <th>Pé 2 (m³)</th>
+                                <th>Chuveiro (m³)</th>
+                                <th>Tanq. Escalda (m³)</th>
+                                <th>Tanques Água (m³)</th>
+                                <th>Ger. Adut. Abt (m³)</th>
+                                <th>Ger. Abate (m³)</th>
+                                <th>Escaldador Patas (m³)</th>
+                                <th>Saída Depenadeira (m³)</th>
+                                <th>Trocador Placas (m³)</th>
+                                <th>Cozinha (m³)</th>
+                                <th>Administrativo (m³)</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-agua"></tbody>
@@ -1418,12 +2069,16 @@
                     <h3>Gráfico Vazão Instantânea - Adutora + Tanques de Água (m³/h)</h3>
                     <div class="chart-controls">
                         <div class="chart-range-btns">
-                            <button class="btn-range active" id="btn-janela-2h-agua-mom" onclick="mudarJanelaTempo('agua_mom', 120)">🔍 Últimas 2h</button>
-                            <button class="btn-range" id="btn-janela-dia-agua-mom" onclick="mudarJanelaTempo('agua_mom', 'tudo')">📈 Dia Todo</button>
+                            <button class="btn-range active" id="btn-janela-2h-agua-mom"
+                                onclick="mudarJanelaTempo('agua_mom', 120)">🔍 Últimas 2h</button>
+                            <button class="btn-range" id="btn-janela-dia-agua-mom"
+                                onclick="mudarJanelaTempo('agua_mom', 'tudo')">📈 Dia Todo</button>
                         </div>
                         <div class="view-toggle-btns">
-                            <button class="btn-toggle active" id="btn-graf-agua_mom" onclick="alternarVisao('agua_mom', 'grafico')">📊 Gráfico</button>
-                            <button class="btn-toggle" id="btn-tab-agua_mom" onclick="alternarVisao('agua_mom', 'tabela')">📋 Tabela</button>
+                            <button class="btn-toggle active" id="btn-graf-agua_mom"
+                                onclick="alternarVisao('agua_mom', 'grafico')">📊 Gráfico</button>
+                            <button class="btn-toggle" id="btn-tab-agua_mom"
+                                onclick="alternarVisao('agua_mom', 'tabela')">📋 Tabela</button>
                         </div>
                     </div>
                 </div>
@@ -1449,17 +2104,50 @@
         <div id="view-utilidades" class="view-section">
             <h2 class="section-title">Pressões e Utilidades</h2>
             <div class="cards-grid">
-                <div class="card"><h3>Pressão de Ar</h3><div class="value text-gray"><span id="rt-pressao-ar">--</span> bar</div></div>
-                <div class="card"><h3>Rede Água Quente</h3><div class="value text-water"><span id="rt-pressao-agua-quente">--</span> bar</div></div>
-                <div class="card"><h3>Água Potável</h3><div class="value text-water"><span id="rt-pressao-agua-potavel">--</span> bar</div></div>
-                <div class="card"><h3>Água Higienização</h3><div class="value text-water"><span id="rt-pressao-agua-higienizacao">--</span> bar</div></div>
-                <div class="card"><h3>Água Pressurizada</h3><div class="value text-water"><span id="rt-pressao-agua-pressurizada">--</span> bar</div></div>
-                <div class="card"><h3>Água Hiperclorada</h3><div class="value text-water"><span id="rt-agua-hiperclorada">--</span> PPM</div></div>
-                <div class="card"><h3>Temperatura Glicol</h3><div class="value text-blue"><span id="rt-temp_glicol">--</span> °C</div></div>
-                <div class="card"><h3>Pressão chuveiro Final</h3><div class="value text-blue"><span id="rt-chuv_final">--</span> bar</div></div>
-                <div class="card"><h3>Pressão lav. final PL26</h3><div class="value text-blue"><span id="rt-lav_final">--</span> bar</div></div>
-                <div class="card"><h3>Pressão rede lav. MEYN</h3><div class="value text-blue"><span id="rt-lav_meyn">--</span> bar</div></div>
-                <div class="card"><h3>Pressão pós Evisc PL24</h3><div class="value text-blue"><span id="rt-pos_evisc">--</span> bar</div></div>
+                <div class="card">
+                    <h3>Pressão de Ar</h3>
+                    <div class="value text-gray"><span id="rt-pressao-ar">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Rede Água Quente</h3>
+                    <div class="value text-water"><span id="rt-pressao-agua-quente">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Água Potável</h3>
+                    <div class="value text-water"><span id="rt-pressao-agua-potavel">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Água Higienização</h3>
+                    <div class="value text-water"><span id="rt-pressao-agua-higienizacao">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Água Pressurizada</h3>
+                    <div class="value text-water"><span id="rt-pressao-agua-pressurizada">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Água Hiperclorada</h3>
+                    <div class="value text-water"><span id="rt-agua-hiperclorada">--</span> PPM</div>
+                </div>
+                <div class="card">
+                    <h3>Temperatura Glicol</h3>
+                    <div class="value text-blue"><span id="rt-temp_glicol">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Pressão chuveiro Final</h3>
+                    <div class="value text-blue"><span id="rt-chuv_final">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Pressão lav. final PL26</h3>
+                    <div class="value text-blue"><span id="rt-lav_final">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Pressão rede lav. MEYN</h3>
+                    <div class="value text-blue"><span id="rt-lav_meyn">--</span> bar</div>
+                </div>
+                <div class="card">
+                    <h3>Pressão pós Evisc PL24</h3>
+                    <div class="value text-blue"><span id="rt-pos_evisc">--</span> bar</div>
+                </div>
             </div>
 
             <div class="charts-container">
@@ -1480,12 +2168,16 @@
                             <option value="pressao_pos_evisc">Pressão pós evisc.</option>
                         </select>
                         <div class="chart-range-btns">
-                            <button class="btn-range active" id="btn-janela-2h-utilidades" onclick="mudarJanelaTempo('utilidades', 120)">🔍 Últimas 2h</button>
-                            <button class="btn-range" id="btn-janela-dia-utilidades" onclick="mudarJanelaTempo('utilidades', 'tudo')">📈 Dia Todo</button>
+                            <button class="btn-range active" id="btn-janela-2h-utilidades"
+                                onclick="mudarJanelaTempo('utilidades', 120)">🔍 Últimas 2h</button>
+                            <button class="btn-range" id="btn-janela-dia-utilidades"
+                                onclick="mudarJanelaTempo('utilidades', 'tudo')">📈 Dia Todo</button>
                         </div>
                         <div class="view-toggle-btns">
-                            <button class="btn-toggle active" id="btn-graf-utilidades" onclick="alternarVisao('utilidades', 'grafico')">📊 Gráfico</button>
-                            <button class="btn-toggle" id="btn-tab-utilidades" onclick="alternarVisao('utilidades', 'tabela')">📋 Tabela</button>
+                            <button class="btn-toggle active" id="btn-graf-utilidades"
+                                onclick="alternarVisao('utilidades', 'grafico')">📊 Gráfico</button>
+                            <button class="btn-toggle" id="btn-tab-utilidades"
+                                onclick="alternarVisao('utilidades', 'tabela')">📋 Tabela</button>
                         </div>
                     </div>
                 </div>
@@ -1494,10 +2186,19 @@
                     <table class="tabela-congelada">
                         <thead>
                             <tr>
-                                <th>Data</th><th>Hora</th><th>Pr. Ar (bar)</th><th>Água Quente (bar)</th>
-                                <th>Água Potável (bar)</th><th>Higienização (bar)</th><th>Pressurizada (bar)</th>
-                                <th>Hiperclorada (PPM)</th><th>Temperatura glicol</th><th>Pressão chuv final</th>
-                                <th>Pressão lav. final</th><th>Pressão lav. MEYN</th><th>Pressão pós evisc.</th>
+                                <th>Data</th>
+                                <th>Hora</th>
+                                <th>Pr. Ar (bar)</th>
+                                <th>Água Quente (bar)</th>
+                                <th>Água Potável (bar)</th>
+                                <th>Higienização (bar)</th>
+                                <th>Pressurizada (bar)</th>
+                                <th>Hiperclorada (PPM)</th>
+                                <th>Temperatura glicol</th>
+                                <th>Pressão chuv final</th>
+                                <th>Pressão lav. final</th>
+                                <th>Pressão lav. MEYN</th>
+                                <th>Pressão pós evisc.</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-utilidades"></tbody>
@@ -1515,12 +2216,15 @@
                     <div class="power-text-group">
                         <span class="power-eyebrow">Linha de Abate • Entrada CLP I 107.6</span>
                         <div class="power-title" id="norea-status-atual">Carregando status...</div>
-                        <span class="power-subtitle" id="norea-subtitulo-status">Monitoramento contínuo (exclui domingos e janela 23:50–03:20)</span>
+                        <span class="power-subtitle" id="norea-subtitulo-status">Monitoramento contínuo (exclui domingos
+                            e janela 23:50–03:20)</span>
                     </div>
                 </div>
                 <div class="power-modes-switch">
-                    <div class="mode-chip active-copel" id="chip-norea-ligada"><span class="dot"></span><span>Nórea Ligada</span></div>
-                    <div class="mode-chip" id="chip-norea-parada"><span class="dot"></span><span>Nórea Parada</span></div>
+                    <div class="mode-chip active-copel" id="chip-norea-ligada"><span class="dot"></span><span>Nórea
+                            Ligada</span></div>
+                    <div class="mode-chip" id="chip-norea-parada"><span class="dot"></span><span>Nórea Parada</span>
+                    </div>
                 </div>
             </div>
 
@@ -1573,11 +2277,15 @@
 
                     <div class="norea-filters-bar">
                         <div class="norea-pill-group">
-                            <button class="norea-pill-btn active" id="pill-norea-todos" onclick="mudarFiltroStatusNorea('todos', this)">Todas</button>
-                            <button class="norea-pill-btn" id="pill-norea-abertas" onclick="mudarFiltroStatusNorea('aberta', this)">Em Aberto</button>
-                            <button class="norea-pill-btn" id="pill-norea-concluidas" onclick="mudarFiltroStatusNorea('retornou', this)">Concluídas</button>
+                            <button class="norea-pill-btn active" id="pill-norea-todos"
+                                onclick="mudarFiltroStatusNorea('todos', this)">Todas</button>
+                            <button class="norea-pill-btn" id="pill-norea-abertas"
+                                onclick="mudarFiltroStatusNorea('aberta', this)">Em Aberto</button>
+                            <button class="norea-pill-btn" id="pill-norea-concluidas"
+                                onclick="mudarFiltroStatusNorea('retornou', this)">Concluídas</button>
                         </div>
-                        <input type="text" id="filtroTextoNorea" class="norea-search-input" placeholder="🔍 Buscar por horário ou status..." oninput="filtrarTabelaNorea()">
+                        <input type="text" id="filtroTextoNorea" class="norea-search-input"
+                            placeholder="🔍 Buscar por horário ou status..." oninput="filtrarTabelaNorea()">
                     </div>
                 </div>
 
@@ -1594,7 +2302,10 @@
                             </tr>
                         </thead>
                         <tbody id="tbody-norea">
-                            <tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 25px;">Carregando dados da Nórea...</td></tr>
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-light); padding: 25px;">
+                                    Carregando dados da Nórea...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1607,19 +2318,25 @@
                 <div class="chart-header">
                     <h3>Histórico de Acionamentos e Alterações de Modo</h3>
                     <div class="chart-controls">
-                        <input type="text" id="filtroTextoRegistros" class="select-filtro" placeholder="Filtrar eventos..." oninput="filtrarTabelaRegistros()">
+                        <input type="text" id="filtroTextoRegistros" class="select-filtro"
+                            placeholder="Filtrar eventos..." oninput="filtrarTabelaRegistros()">
                     </div>
                 </div>
                 <div class="table-wrapper active" style="max-height: 550px;">
                     <table id="tabela-registros">
                         <thead>
                             <tr>
-                                <th style="min-width: 110px;">Data</th><th style="min-width: 90px;">Hora</th>
-                                <th style="text-align: left; padding-left: 20px;">Descrição</th><th style="min-width: 140px;">Status / Modo</th>
+                                <th style="min-width: 110px;">Data</th>
+                                <th style="min-width: 90px;">Hora</th>
+                                <th style="text-align: left; padding-left: 20px;">Descrição</th>
+                                <th style="min-width: 140px;">Status / Modo</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-registros">
-                            <tr><td colspan="4" style="text-align: center; color: var(--text-light); padding: 25px;">Selecione o dia e clique em carregar.</td></tr>
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-light); padding: 25px;">
+                                    Selecione o dia e clique em carregar.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1639,12 +2356,14 @@
                 <div class="modal-info-aba">
                     Digite a senha de autorização para alterar o valor do <strong>kWh Copel</strong>.
                 </div>
-                <input type="password" id="inputSenhaTarifa" class="senha-input-box" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') validarSenhaTarifa()">
+                <input type="password" id="inputSenhaTarifa" class="senha-input-box" maxlength="10" placeholder="••••"
+                    onkeydown="if(event.key==='Enter') validarSenhaTarifa()">
                 <div class="senha-erro-msg" id="msgErroSenhaTarifa">❌ Senha incorreta! Acesso negado.</div>
             </div>
             <div class="modal-footer">
                 <button class="btn-cancelar" onclick="fecharModalSenhaTarifa()">Cancelar</button>
-                <button class="btn-confirmar-export" style="background: var(--primary);" onclick="validarSenhaTarifa()">🔓 Desbloquear</button>
+                <button class="btn-confirmar-export" style="background: var(--primary);"
+                    onclick="validarSenhaTarifa()">🔓 Desbloquear</button>
             </div>
         </div>
     </div>
@@ -1678,7 +2397,8 @@
             </div>
             <div class="modal-footer">
                 <button class="btn-cancelar" onclick="fecharModalExportacao()">Cancelar</button>
-                <button class="btn-confirmar-export" id="btnConfirmarExportacao" onclick="processarExportacaoPeriodo()">Gerar Arquivo</button>
+                <button class="btn-confirmar-export" id="btnConfirmarExportacao"
+                    onclick="processarExportacaoPeriodo()">Gerar Arquivo</button>
             </div>
         </div>
     </div>
@@ -2065,7 +2785,7 @@
                     atualizarCardNumerico('rt-mensal-total', kwhTotalMesHV, 1);
                     atualizarCardNumerico('rt-custo-mensal-total', kwhTotalMesHV * TARIFA_KWH, 2);
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         async function buscarHistorico() {
@@ -2102,7 +2822,7 @@
                     buscarRegistrosDia();
                     buscarDadosNorea();
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function preencherTabelas(data) {
@@ -2460,11 +3180,12 @@
                 } else {
                     document.getElementById('tbody-registros').innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-light); padding: 25px;">Sem registros para esta data.</td></tr>`;
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function obterBadgeRegistro(r) {
             const tipoTexto = (r.tipo || r.mensagem || '').toString().toLowerCase();
+            if (tipoTexto.includes('descarte_off') || tipoTexto.includes('desacionada')) return '<span class="badge-auto">DESLIGADA</span>';
             if (tipoTexto.includes('descarte')) return '<span class="badge-descarte">DESCARTE</span>';
             if (tipoTexto.includes('copel')) return '<span class="badge-copel">REDE COPEL</span>';
             if (tipoTexto.includes('gerador')) return '<span class="badge-gerador">GERADORES</span>';
@@ -3106,7 +3827,7 @@
                 doc.save(`${nomeArquivo}.pdf`);
             }
         }
-        
+
         function gerarExcelProfissional(t, p, c, l, r, n) { gerenciarExportacaoGenerica('excel', t, p, c, l, r, n); }
         function gerarPDFProfissional(t, p, c, l, r, n, v) { gerenciarExportacaoGenerica('pdf', t, p, c, l, r, n); }
     </script>
