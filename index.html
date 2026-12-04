@@ -830,6 +830,7 @@
         .badge-auto { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #86efac; }
         .badge-copel { background-color: #dcfce7; color: #059669; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #6ee7b7; }
         .badge-gerador { background-color: #fef3c7; color: #d97706; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #fcd34d; }
+        .badge-descarte { background-color: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; display: inline-block; border: 1px solid #7dd3fc; }
 
         .footer {
             position: fixed;
@@ -2464,6 +2465,7 @@
 
         function obterBadgeRegistro(r) {
             const tipoTexto = (r.tipo || r.mensagem || '').toString().toLowerCase();
+            if (tipoTexto.includes('descarte')) return '<span class="badge-descarte">DESCARTE</span>';
             if (tipoTexto.includes('copel')) return '<span class="badge-copel">REDE COPEL</span>';
             if (tipoTexto.includes('gerador')) return '<span class="badge-gerador">GERADORES</span>';
             if (tipoTexto.includes('sem_rede') || tipoTexto.includes('sem confirmação')) return '<span class="badge-manual">SEM REDE</span>';
