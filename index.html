@@ -2439,12 +2439,14 @@
 
             setInterval(() => {
                 buscarTempoReal();
+            }, 30000); // Tempo real: a cada 30 segundos
+
+            setInterval(() => {
                 if (document.getElementById('dataBusca').value === new Date().toISOString().split('T')[0]) {
                     buscarHistoricoSilencioso();
                 }
-            }, 30000);
-        };
-
+            }, 300000); // Histórico do dia: a cada 5 minutos
+        }
         // --- CONTROLE DA TARIFA KWH COM SENHA ---
         async function carregarTarifaFirebase() {
             try {
@@ -2794,13 +2796,36 @@
             let url = `${FIREBASE_URL}/historico/${data}.json?auth=${FIREBASE_SECRET}`;
 
             try {
-                const res = await fetch(url);
-                const dadosDia = await res.json();
+                let res = await fetch(url);
+                let dadosDia = await res.json();
+
+                // Se não está no Firebase, pede para o Python subir do SQLite local
+                if (!dadosDia || Object.keys(dadosDia).length === 0) {
+                    await fetch(`${FIREBASE_URL}/solicitacoes/${data}.json?auth=${FIREBASE_SECRET}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify('pendente')
+                    });
+
+                    // Aguarda até ~22s (o Python verifica a cada 10s)
+                    for (let tentativa = 0; tentativa < 15; tentativa++) {
+                        await new Promise(r => setTimeout(r, 1500));
+                        const check = await fetch(`${FIREBASE_URL}/solicitacoes/${data}.json?auth=${FIREBASE_SECRET}`);
+                        const status = await check.json();
+                        if (status === 'pronto') {
+                            res = await fetch(url);
+                            dadosDia = await res.json();
+                            break;
+                        }
+                    }
+                }
+
                 if (dadosDia && Object.keys(dadosDia).length > 0) {
                     dadosAcumulados = dadosDia;
                 } else {
-                    alert(`Não há registros salvos no Firebase para o dia ${data.split('-').reverse().join('/')}.`);
+                    alert(`Não há registros no banco local para o dia ${data.split('-').reverse().join('/')}.`);
                 }
+
                 desenharGraficos();
                 preencherTabelas(data);
                 buscarRegistrosDia();
@@ -2809,7 +2834,6 @@
                 console.error("Erro ao buscar histórico:", e);
             }
         }
-
         async function buscarHistoricoSilencioso() {
             const data = document.getElementById('dataBusca').value;
             try {
