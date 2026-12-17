@@ -2439,13 +2439,13 @@
 
             setInterval(() => {
                 buscarTempoReal();
-            }, 30000); // Tempo real: a cada 30 segundos
+            }, 15000); // Cards ao vivo: a cada 15 segundos
 
             setInterval(() => {
                 if (document.getElementById('dataBusca').value === new Date().toISOString().split('T')[0]) {
                     buscarHistoricoSilencioso();
                 }
-            }, 300000); // Histórico do dia: a cada 5 minutos
+            }, 60000); // Gráfico e tabela: atualiza de 1 em 1 minuto
         }
         // --- CONTROLE DA TARIFA KWH COM SENHA ---
         async function carregarTarifaFirebase() {
@@ -2837,14 +2837,16 @@
         async function buscarHistoricoSilencioso() {
             const data = document.getElementById('dataBusca').value;
             try {
-                const res = await fetch(`${FIREBASE_URL}/historico/${data}.json?auth=${FIREBASE_SECRET}`);
-                const dadosDia = await res.json();
-                if (dadosDia && Object.keys(dadosDia).length > 0) {
-                    dadosAcumulados = dadosDia;
+                // Baixa apenas o último registro do dia (economia máxima de download no Firebase)
+                const urlUltimo = `${FIREBASE_URL}/historico/${data}.json?auth=${FIREBASE_SECRET}&orderBy=%22$key%22&limitToLast=1`;
+                const res = await fetch(urlUltimo);
+                const ultimoRegistro = await res.json();
+
+                if (ultimoRegistro && Object.keys(ultimoRegistro).length > 0) {
+                    const horaKey = Object.keys(ultimoRegistro)[0];
+                    dadosAcumulados[horaKey] = ultimoRegistro[horaKey];
                     desenharGraficos();
                     preencherTabelas(data);
-                    buscarRegistrosDia();
-                    buscarDadosNorea();
                 }
             } catch (e) { }
         }
