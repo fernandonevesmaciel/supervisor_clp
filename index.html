@@ -1589,8 +1589,28 @@
                     <div class="value text-blue"><span id="rt-abast-chiller2">--</span> °C</div>
                 </div>
                 <div class="card">
-                    <h3>Retmac Chiller 2 (4ºC)</h3>
+                    <h3>Retmac Chiller 2</h3>
                     <div class="value text-blue"><span id="rt-retmac-chiller2">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Placa 1</h3>
+                    <div class="value text-blue"><span id="rt-saida_placa1">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Placa 2</h3>
+                    <div class="value text-blue"><span id="rt-saida_placa2">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Placa 3</h3>
+                    <div class="value text-blue"><span id="rt-saida_placa3">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Placa 4</h3>
+                    <div class="value text-blue"><span id="rt-saida_placa4">--</span> °C</div>
+                </div>
+                <div class="card">
+                    <h3>Saida Placas</h3>
+                    <div class="value text-blue"><span id="rt-saida_placas">--</span> °C</div>
                 </div>
             </div>
 
@@ -1643,6 +1663,12 @@
                             <option value="retmac_chiller2">Retmac Chiller 2</option>
                             <option value="tq_escaldador_cabeca">Tq. Escaldador de Cabeça</option>
                             <option value="lavadora_pl23">Lavadora PL23</option>
+                            <option value="placa1">Placa 1</option>
+                            <option value="placa2">Placa 2</option>
+                            <option value="placa3">Placa 3</option>
+                            <option value="placa4">Placa 4</option>
+                            <option value="saida_placas">Saida Placas</option>
+
                         </select>
                         <div class="chart-range-btns">
                             <button class="btn-range active" id="btn-janela-2h-temp"
@@ -1696,6 +1722,11 @@
                                 <th>Retmac Chil. 2</th>
                                 <th>Tq. Escald. Cabeça</th>
                                 <th>Lavadora PL23</th>
+                                <th>Placa 1</th>
+                                <th>Placa 2</th>
+                                <th>Placa 3</th>
+                                <th>Placa 4</th>
+                                <th>Saida Placas</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-temp"></tbody>
@@ -2743,6 +2774,11 @@
                     atualizarComSetpoint('rt-retmac-chiller2', dados.temp_retmac_chiller2, 4);
                     atualizarCardNumerico('rt-tq-escaldador-cabeca', dados.temp_tq_escaldador_cabeca, 1);
                     atualizarCardNumerico('rt-lavadora-pl23', dados.temp_lavadora_pl23, 1);
+                    atualizarComSetpoint('rt-saida_placa1', dados.temp_placa1, 4);
+                    atualizarComSetpoint('rt-saida_placa2', dados.temp_placa2, 4);
+                    atualizarComSetpoint('rt-saida_placa3', dados.temp_placa3, 4);
+                    atualizarComSetpoint('rt-saida_placa4', dados.temp_placa4, 4);
+                    atualizarComSetpoint('rt-saida_placas', dados.temp_saida_placas, 4);
 
                     let potAbatedouro = (dados.ccm1_potencia || 0) + (dados.ccm2_potencia || 0);
                     let potSala = (dados.qgbt1_potencia || 0) + (dados.qgbt2_potencia || 0);
@@ -2910,6 +2946,11 @@
                     <td>${formatarBR(d.temp_retmac_chiller2)}</td>
                     <td>${formatarBR(d.temp_tq_escaldador_cabeca)}</td>
                     <td>${formatarBR(d.temp_lavadora_pl23)}</td>
+                    <td>${formatarBR(d.temp_placa1)}</td>
+                    <td>${formatarBR(d.temp_placa2)}</td>
+                    <td>${formatarBR(d.temp_placa3)}</td>
+                    <td>${formatarBR(d.temp_placa4)}</td>
+                    <td>${formatarBR(d.temp_saida_placas)}</td>
                 </tr>`;
 
                 htmlEnergia += `<tr>
@@ -3576,12 +3617,12 @@
             const datasOrdenadas = Object.keys(mapaPorData).sort();
 
             if (viewAtiva === 'view-temperaturas') {
-                cabecalhos = ['Data', 'Hora', 'CMS', 'Env. CMS', 'Cortes 1', 'Cortes 2', 'Abast. IQF', 'Emb. IQF', 'F. Inteiro', 'Temperados', 'Chillers', 'Miúdos', 'Padron.', 'Paletiz.', 'Chil. Condic.', 'Pré-Chil. Ent.', 'Pré-Chil. Sai.', 'Chil. 1 Ent.', 'Chil. 1 Sai.', 'Chil. 2 Ent.', 'Chil. 2 Sai.', 'Chil. Coração', 'Chil. Fígado', 'Chil. Moela', 'Chil. Cabeça', 'Chil. Pé 1', 'Chil. Pé 2', 'Abast. Pré-Chil.', 'Retmac Pré-Chil.', 'Abast. Chil. 2', 'Retmac Chil. 2', 'Retmac Chil. 2', 'Tq. Escald. Cabeça', 'Lavadora PL23'];
+                cabecalhos = ['Data', 'Hora', 'CMS', 'Env. CMS', 'Cortes 1', 'Cortes 2', 'Abast. IQF', 'Emb. IQF', 'F. Inteiro', 'Temperados', 'Chillers', 'Miúdos', 'Padron.', 'Paletiz.', 'Chil. Condic.', 'Pré-Chil. Ent.', 'Pré-Chil. Sai.', 'Chil. 1 Ent.', 'Chil. 1 Sai.', 'Chil. 2 Ent.', 'Chil. 2 Sai.', 'Chil. Coração', 'Chil. Fígado', 'Chil. Moela', 'Chil. Cabeça', 'Chil. Pé 1', 'Chil. Pé 2', 'Abast. Pré-Chil.', 'Retmac Pré-Chil.', 'Abast. Chil. 2', 'Retmac Chil. 2', 'Tq. Escald. Cabeça', 'Lavadora PL23', 'Placa 1', 'Placa 2', 'Placa 3', 'Placa 4', 'Saida Placas'];
                 datasOrdenadas.forEach(dt => {
                     const dataBR = dt.split('-').reverse().join('/');
                     Object.keys(mapaPorData[dt]).sort().forEach(h => {
                         const d = mapaPorData[dt][h];
-                        linhas.push([dataBR, h, numOuVazio(d.temp_cms), numOuVazio(d.temp_envaseCms), numOuVazio(d.temp_salaCortes1), numOuVazio(d.temp_salaCortes2), numOuVazio(d.temp_abastiqf), numOuVazio(d.temp_embprimariaiqf), numOuVazio(d.temp_frangointeiro), numOuVazio(d.temp_temperados), numOuVazio(d.temp_chillers), numOuVazio(d.temp_miudos), numOuVazio(d.temp_padronizacao), numOuVazio(d.temp_paletizacao), numOuVazio(d.temp_chiller_condicionais), numOuVazio(d.temp_pre_chiller_entrada), numOuVazio(d.temp_pre_chiller_saida), numOuVazio(d.temp_chiller1_entrada), numOuVazio(d.temp_chiller1_saida), numOuVazio(d.temp_chiller2_entrada), numOuVazio(d.temp_chiller2_saida), numOuVazio(d.temp_chiller_coracao), numOuVazio(d.temp_chiller_figado), numOuVazio(d.temp_chiller_moela), numOuVazio(d.temp_chiller_cabeca), numOuVazio(d.temp_chiller_pe1), numOuVazio(d.temp_chiller_pe2), numOuVazio(d.temp_abast_pre_chiller), numOuVazio(d.temp_retmac_pre_chiller), numOuVazio(d.temp_abast_chiller2), numOuVazio(d.temp_retmac_chiller2), numOuVazio(d.temp_retmac_chiller2), numOuVazio(d.temp_tq_escaldador_cabeca), numOuVazio(d.temp_lavadora_pl23)]);
+                        linhas.push([dataBR, h, numOuVazio(d.temp_cms), numOuVazio(d.temp_envaseCms), numOuVazio(d.temp_salaCortes1), numOuVazio(d.temp_salaCortes2), numOuVazio(d.temp_abastiqf), numOuVazio(d.temp_embprimariaiqf), numOuVazio(d.temp_frangointeiro), numOuVazio(d.temp_temperados), numOuVazio(d.temp_chillers), numOuVazio(d.temp_miudos), numOuVazio(d.temp_padronizacao), numOuVazio(d.temp_paletizacao), numOuVazio(d.temp_chiller_condicionais), numOuVazio(d.temp_pre_chiller_entrada), numOuVazio(d.temp_pre_chiller_saida), numOuVazio(d.temp_chiller1_entrada), numOuVazio(d.temp_chiller1_saida), numOuVazio(d.temp_chiller2_entrada), numOuVazio(d.temp_chiller2_saida), numOuVazio(d.temp_chiller_coracao), numOuVazio(d.temp_chiller_figado), numOuVazio(d.temp_chiller_moela), numOuVazio(d.temp_chiller_cabeca), numOuVazio(d.temp_chiller_pe1), numOuVazio(d.temp_chiller_pe2), numOuVazio(d.temp_abast_pre_chiller), numOuVazio(d.temp_retmac_pre_chiller), numOuVazio(d.temp_abast_chiller2), numOuVazio(d.temp_retmac_chiller2), numOuVazio(d.temp_tq_escaldador_cabeca), numOuVazio(d.temp_lavadora_pl23), numOuVazio(d.temp_placa1), numOuVazio(d.temp_placa2), numOuVazio(d.temp_placa3), numOuVazio(d.temp_placa4), numOuVazio(d.temp_saida_placas)]);
                     });
                 });
             } else if (viewAtiva === 'view-energia') {
